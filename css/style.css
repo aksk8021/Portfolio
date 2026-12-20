@@ -2651,6 +2651,15 @@ h1 {
   border-top: 1px solid var(--border);
 }
 
+.contribution-grid[style*="--contrib-count: 5"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.contribution-item .fact-label {
+  display: block;
+  line-height: 1.4;
+}
+
 .contribution-item,
 .exp-overview-item {
   padding: 14px 15px;
