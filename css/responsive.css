@@ -322,8 +322,9 @@
     pointer-events: none;
   }
 
+  /* Keep the physical fold/unfold interaction available on tablet and mobile. */
   .fold-toggle-btn {
-    display: none;
+    display: inline-flex;
   }
 
   .cover-view-switch {
