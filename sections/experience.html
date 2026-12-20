@@ -1,0 +1,63 @@
+<section class="page-section" id="experience" data-page-index="2" data-page-label="Experience" aria-labelledby="experience-title">
+      <!-- Subtle orbital arcs matching Intro, About & Contact -->
+      <svg class="hero-arcs exp-arcs" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="expArcGradA" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="currentColor" stop-opacity="0" />
+            <stop offset="50%" stop-color="currentColor" stop-opacity="0.32" />
+            <stop offset="100%" stop-color="currentColor" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="expArcGradB" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="currentColor" stop-opacity="0" />
+            <stop offset="55%" stop-color="currentColor" stop-opacity="0.18" />
+            <stop offset="100%" stop-color="currentColor" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <path class="arc-line arc-dashed" d="M -60 220 C 340 420, 740 120, 1180 280 S 1460 190, 1660 260" stroke="url(#expArcGradA)" />
+        <path class="arc-line" d="M -40 720 C 420 560, 780 680, 1220 540 S 1480 620, 1660 560" stroke="url(#expArcGradB)" />
+        <circle class="arc-ring exp-arc-ring" cx="1280" cy="240" r="210" stroke="currentColor" />
+        <circle class="arc-ring arc-ring-outer exp-arc-ring" cx="1280" cy="240" r="320" stroke="currentColor" />
+        <circle class="arc-node exp-arc-node" cx="0" cy="0" r="3.5" fill="currentColor" />
+      </svg>
+
+      <div class="section-watermark" aria-hidden="true">02</div>
+      <div class="section-shell page-content experience-layout">
+        <div class="section-heading section-heading-row">
+          <div>
+            <p class="eyebrow eyebrow-pill" data-stagger="1">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span>02</span>
+              <span class="eyebrow-slash" aria-hidden="true">/</span>
+              <span>PROFESSIONAL JOURNEY</span>
+            </p>
+            <h2 id="experience-title" data-stagger="2">
+              <span class="headline-line">Experience in</span>
+              <span class="headline-line accent-line headline-gradient">the real world.</span>
+            </h2>
+          </div>
+          <div class="exp-aside-wrap" data-stagger="3">
+            <p class="section-aside">Building Android platform and AI-powered experiences, alongside client-facing SDK engineering and production delivery.</p>
+            <span class="mono-meta accent-meta" id="exp-count-meta">2 ROLES</span>
+          </div>
+        </div>
+
+        <!-- Dynamic Role Tabs (mirrors Phone Screen 1 PHONE_ROLES: 2 tabs for 2 entries, 3 for 3, etc.) -->
+        <div class="exp-tablist" id="exp-tablist" role="tablist" aria-label="Work experience roles" data-stagger="4"></div>
+
+        <!-- Dynamic Role Detail Stage -->
+        <article class="experience-card spotlight-card" id="exp-tabpanel" role="tabpanel" tabindex="0" data-stagger="5"></article>
+      </div>
+
+      <div class="section-shell page-bottomline">
+        <span data-section-code-label="experience">02 / EXPERIENCE</span>
+        <div class="bottomline-center" aria-hidden="true">
+          <span class="bottom-route-line"></span>
+          <span>CAREER TIMELINE</span>
+          <span class="bottom-route-line"></span>
+        </div>
+        <button class="scroll-cue" type="button" data-scroll-target="skills" aria-label="Scroll to Technical Skills section">
+          <span data-section-label="skills" data-section-prefix="NEXT: " data-section-format="upper">NEXT: TECHNICAL SKILLS</span>
+          <span class="scroll-cue-arrow" aria-hidden="true">↓</span>
+        </button>
+      </div>
+    </section>
