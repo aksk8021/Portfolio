@@ -3660,3 +3660,9 @@ h1 {
 .contact-topic-chip{min-height:32px;padding:7px 12px;font-size:12px}
 .contact-topic-chip:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @media(max-width:520px){.contact-topics-panel{padding:12px}.contact-topics-head{gap:8px}.contact-topics-label{font-size:9px}}
+
+/* Project cards follow a vertical timeline and scroll independently when the list grows. */
+.work-list{position:relative;max-height:min(62vh,620px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scroll-snap-type:y proximity;padding:2px 8px 8px 2px;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--accent) 58%,transparent) transparent}
+.work-item{scroll-snap-align:start;min-width:0}
+.work-list::-webkit-scrollbar{width:4px}
+.work-list::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--accent) 58%,transparent);border-radius:99px}
