@@ -19,7 +19,7 @@ function buildPanelHtml(role, index) {
 
   const detailsHtml = contributions.length
     ? `
-      <div class="contribution-grid" style="--contrib-count: ${Math.min(contributions.length, 4)};">
+      <div class="contribution-grid" style="--contrib-count: ${contributions.length};">
         ${contributions
           .map(
             item => `
