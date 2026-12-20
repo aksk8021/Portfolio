@@ -343,9 +343,10 @@ export function initPhoneShowcase() {
   const coverSwitch = document.querySelector('#cover-view-switch');
   const roleList = document.querySelector('#phone-roles-list');
   const roleCount = document.querySelector('#phone-roles-count');
+  if (!foldable || !screen) return;
+
   const stackList = screen.querySelector('.ps-stack-list');
   const scrapbookView = document.querySelector('#scrapbook-view');
-  if (!foldable || !screen) return;
 
   renderRolesRecycler(roleList, roleCount);
   initEducationTabs(screen);
