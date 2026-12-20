@@ -304,39 +304,71 @@
   }
 
   .foldable-device {
+    max-width: 100%;
     height: 510px;
   }
 
-  .fold-hinge {
-    display: none;
+  .fold-shell {
+    max-width: 100%;
   }
 
   .fold-left-pane,
   .fold-right-pane {
-    width: min(84vw, 310px);
+    width: min(calc(100vw - 92px), 310px);
     border-radius: 20px;
   }
 
   .fold-left-pane > .phone-screen,
   .fold-right-pane > .right-about-view.sb-desk {
-    width: min(84vw, 310px);
-    min-width: min(84vw, 310px);
+    width: min(calc(100vw - 92px), 310px);
+    min-width: min(calc(100vw - 92px), 310px);
   }
 
-  .foldable-device[data-cover-view="app"] .fold-right-pane,
-  .foldable-device[data-cover-view="about"] .fold-left-pane {
+  /* When unfolded on tablet (681px–940px), keep both panes side-by-side with the hinge */
+  .foldable-device:not(.is-folded) .fold-left-pane,
+  .foldable-device:not(.is-folded) .fold-right-pane {
+    width: min(calc((100vw - 118px) / 2), 300px);
+  }
+
+  .foldable-device:not(.is-folded) .fold-left-pane > .phone-screen,
+  .foldable-device:not(.is-folded) .fold-right-pane > .right-about-view.sb-desk {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .foldable-device:not(.is-folded) .fold-left-pane {
+    border-radius: 20px 6px 6px 20px;
+  }
+
+  .foldable-device:not(.is-folded) .fold-right-pane {
+    border-radius: 6px 20px 20px 6px;
+  }
+
+  /* Scope cover-view hiding strictly to the folded state so unfolding always shows both panes */
+  .foldable-device.is-folded[data-cover-view="app"] .fold-right-pane,
+  .foldable-device.is-folded[data-cover-view="about"] .fold-left-pane {
     width: 0;
     opacity: 0;
     pointer-events: none;
   }
 
-  /* Single-pane tablet/mobile layout switches between App and About instead of folding. */
-  .fold-toggle-btn {
-     display: none;
+  .fold-controls {
+    flex-wrap: wrap;
+    justify-content: center;
   }
 
-  .cover-view-switch {
+  /* Keep the physical fold/unfold toggle available across tablet and mobile */
+  .fold-toggle-btn {
     display: inline-flex;
+  }
+
+  /* Show the cover-view switch while folded and hide it only while unfolded */
+  .foldable-device.is-folded + .fold-controls .cover-view-switch {
+    display: inline-flex;
+  }
+
+  .foldable-device:not(.is-folded) + .fold-controls .cover-view-switch {
+    display: none;
   }
 
   .bottomline-center {
@@ -391,6 +423,43 @@
 
   .runway-scroll {
     right: 4px;
+  }
+}
+
+/* Narrow mobile: stack unfolded panes vertically with a horizontal hinge to prevent overflow */
+@media (max-width: 680px) {
+  .foldable-device:not(.is-folded) {
+    height: auto;
+  }
+
+  .foldable-device:not(.is-folded) .fold-shell {
+    flex-direction: column;
+  }
+
+  .foldable-device:not(.is-folded) .fold-hinge {
+    width: 100%;
+    height: 10px;
+    flex-direction: row;
+    background: linear-gradient(180deg, #070a0e 0%, #1f2730 35%, #303a45 50%, #1b232b 68%, #070a0e 100%);
+  }
+
+  .foldable-device:not(.is-folded) .hinge-cap {
+    width: 16px;
+    height: 6px;
+  }
+
+  .foldable-device:not(.is-folded) .fold-left-pane,
+  .foldable-device:not(.is-folded) .fold-right-pane {
+    width: min(calc(100vw - 88px), 310px);
+    height: 460px;
+  }
+
+  .foldable-device:not(.is-folded) .fold-left-pane {
+    border-radius: 20px 20px 6px 6px;
+  }
+
+  .foldable-device:not(.is-folded) .fold-right-pane {
+    border-radius: 6px 6px 20px 20px;
   }
 }
 

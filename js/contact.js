@@ -56,20 +56,30 @@ function initCopyEmail() {
   });
 }
 
+const REQUEST_TIMEOUT_MS = 10000;
+
 function initTopicChips(form) {
   const subjectInput = form.querySelector('#contact-subject');
   const chips = Array.from(form.querySelectorAll('.contact-topic-chip'));
   if (!subjectInput || !chips.length) return;
 
+  const syncChipStates = activeChip => {
+    chips.forEach(chip => {
+      const selected = chip === activeChip;
+      chip.classList.toggle('is-active', selected);
+      chip.setAttribute('aria-pressed', String(selected));
+    });
+  };
+
   chips.forEach(chip => {
     chip.addEventListener('click', () => {
       const topic = chip.dataset.topic || '';
       const wasActive = chip.classList.contains('is-active');
-      chips.forEach(c => c.classList.remove('is-active'));
       if (wasActive) {
+        syncChipStates(null);
         if (subjectInput.value === topic) subjectInput.value = '';
       } else {
-        chip.classList.add('is-active');
+        syncChipStates(chip);
         subjectInput.value = topic;
         subjectInput.focus();
       }
@@ -78,7 +88,8 @@ function initTopicChips(form) {
 
   subjectInput.addEventListener('input', () => {
     const val = subjectInput.value.trim();
-    chips.forEach(c => c.classList.toggle('is-active', c.dataset.topic === val));
+    const matched = chips.find(c => c.dataset.topic === val) || null;
+    syncChipStates(matched);
   });
 }
 
@@ -110,6 +121,7 @@ export function initContactForm() {
   const emailInput = form.querySelector('#contact-email');
   const nameInput = form.querySelector('#contact-name');
   const subjectInput = form.querySelector('#contact-subject');
+  let isSubmitting = false;
 
   const setStatus = (text, kind = '') => {
     status.textContent = text;
@@ -119,6 +131,7 @@ export function initContactForm() {
 
   form.addEventListener('submit', async event => {
     event.preventDefault();
+    if (isSubmitting) return;
     setStatus('');
 
     const honeypot = form.querySelector('[name="_gotcha"]');
@@ -157,13 +170,23 @@ export function initContactForm() {
       setStatus('Contact form setup is incomplete. Please use the email link instead.', 'error');
       return;
     }
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      setStatus('You appear to be offline. Please check your connection or email me directly.', 'error');
+      return;
+    }
 
     // Keep the configured inbox endpoint on the form itself as a progressive fallback.
     form.action = endpoint;
     form.method = 'POST';
 
     const submit = form.querySelector('[type="submit"]');
+    if (!submit) return;
     const original = submit.innerHTML;
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+
+    isSubmitting = true;
+    form.setAttribute('aria-busy', 'true');
     submit.disabled = true;
     submit.textContent = 'Sending…';
 
@@ -171,16 +194,56 @@ export function initContactForm() {
       const response = await fetch(endpoint, {
         method: 'POST',
         body: new FormData(form),
-        headers: { Accept: 'application/json' }
+        headers: { Accept: 'application/json' },
+        signal: controller.signal
       });
-      if (!response.ok) throw new Error('Form submission failed');
+
+      const contentType = response.headers?.get('content-type') || '';
+      const isJson = contentType.toLowerCase().includes('application/json');
+      let payload = null;
+      if (isJson) {
+        try {
+          payload = await response.json();
+        } catch (_) {
+          payload = null;
+        }
+      }
+
+      if (!response.ok) {
+        const apiMessage = Array.isArray(payload?.errors) && payload.errors.length
+          ? payload.errors.map(err => err?.message).filter(Boolean).join(' ')
+          : (typeof payload?.error === 'string' ? payload.error : '');
+        const detail = apiMessage
+          ? apiMessage
+          : `Server returned HTTP ${response.status}.`;
+        setStatus(`Could not send your message. ${detail} Please try again or email me directly.`, 'error');
+        return;
+      }
+
+      if (!isJson || !payload || payload.ok === false) {
+        setStatus('Received an unexpected response from the mail service. Please try again or email me directly.', 'error');
+        return;
+      }
+
       form.reset();
-      form.querySelectorAll('.contact-topic-chip').forEach(c => c.classList.remove('is-active'));
+      form.querySelectorAll('.contact-topic-chip').forEach(chip => {
+        chip.classList.remove('is-active');
+        chip.setAttribute('aria-pressed', 'false');
+      });
       form.querySelector('#contact-message')?.dispatchEvent(new Event('input'));
       setStatus('Thanks — your message has been sent.', 'success');
-    } catch (_) {
-      setStatus('Sorry, your message could not be sent. Please email me directly.', 'error');
+    } catch (error) {
+      if (error?.name === 'AbortError') {
+        setStatus('Request timed out. Please try again or email me directly.', 'error');
+      } else if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+        setStatus('You appear to be offline. Please check your connection or email me directly.', 'error');
+      } else {
+        setStatus('Sorry, your message could not be sent due to a network error. Please try again or email me directly.', 'error');
+      }
     } finally {
+      window.clearTimeout(timeoutId);
+      isSubmitting = false;
+      form.removeAttribute('aria-busy');
       submit.disabled = false;
       submit.innerHTML = original;
       window.lucide?.createIcons();

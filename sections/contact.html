@@ -118,19 +118,19 @@
             <div class="contact-topics-head"><span class="contact-topics-index">01</span><span class="contact-topics-label" id="contact-topics-heading">I’M REACHING OUT ABOUT</span><span class="contact-topics-rule" aria-hidden="true"></span></div>
             <div class="contact-topics">
             <button type="button" class="contact-topic-chip"
-              data-topic="Job Opportunity">Job Opportunity</button>
+              data-topic="Job Opportunity" aria-pressed="false">Job Opportunity</button>
 
             <button type="button" class="contact-topic-chip"
-              data-topic="Collaboration">Collaboration</button>
+              data-topic="Collaboration" aria-pressed="false">Collaboration</button>
 
             <button type="button" class="contact-topic-chip"
-              data-topic="Android / SDK Discussion">Android / SDK</button>
+              data-topic="Android / SDK Discussion" aria-pressed="false">Android / SDK</button>
 
             <button type="button" class="contact-topic-chip"
-              data-topic="Technical Discussion">Technical Discussion</button>
+              data-topic="Technical Discussion" aria-pressed="false">Technical Discussion</button>
 
             <button type="button" class="contact-topic-chip"
-              data-topic="Something Else">Something Else</button>
+              data-topic="Something Else" aria-pressed="false">Something Else</button>
             </div>
           </div>
 
@@ -146,7 +146,7 @@
           </div>
           <div class="form-field">
             <label for="contact-subject">Subject <span>(optional)</span></label>
-            <input id="contact-subject" name="subject" type="text" maxlength="120" placeholder="What would you like to discuss?">
+            <input id="contact-subject" name="_subject" type="text" maxlength="120" placeholder="What would you like to discuss?">
           </div>
           <div class="form-field">
             <div class="form-label-row">
@@ -163,7 +163,7 @@
             </button>
             <p class="form-note">Your details will only be used to respond to your message.</p>
           </div>
-          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          <p class="form-status" id="form-status" role="status" aria-live="polite" aria-atomic="true"></p>
         </form>
       </div>
 
