@@ -1,4 +1,5 @@
-import { SITE_PROFILE, PORTFOLIO_CONFIG } from './config.js';
+import { SITE_PROFILE } from './config/site.js';
+import { PORTFOLIO_CONFIG } from './config/contact.js';
 
 function initCopyEmail() {
   const btn = document.querySelector('#copy-email-btn');
