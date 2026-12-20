@@ -1,4 +1,5 @@
-import { PHONE_ROLES, PHONE_EDUCATION, SCRAPBOOK_PROFILE, PET_PHOTOS } from './config.js';
+import { PHONE_ROLES } from './config/experience.js';
+import { PHONE_EDUCATION, SCRAPBOOK_PROFILE, PET_PHOTOS } from './config/about.js';
 
 function renderRolesRecycler(listEl, countEl) {
   if (!listEl) return;
