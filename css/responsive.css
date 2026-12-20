@@ -469,7 +469,7 @@
   }
 
   .work-item {
-    grid-template-columns: 30px minmax(0, 1fr) 32px;
+    grid-template-columns: 30px minmax(0, 1fr);
     gap: 12px;
     padding: 18px 16px;
   }
