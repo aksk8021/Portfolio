@@ -3628,8 +3628,9 @@ h1 {
 .plane-scroll-thumb img {
   width: 19px;
   height: 23px;
+  transform-origin: center;
   transform: rotate(calc(180deg + var(--plane-tilt, 0deg)));
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
 }
 
 .plane-scroll-thumb.is-moving-up img {
