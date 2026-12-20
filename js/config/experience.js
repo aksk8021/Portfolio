@@ -29,6 +29,10 @@ export const PHONE_ROLES = [
         text: 'Investigate Bluetooth connectivity and audio-routing behaviour, support L2/L3 production triage, prepare root-cause artifacts, and coordinate release fixes under a 48-hour release SLA.'
       }
     ],
+    achievements: [
+      { value: '0.3% → 76%', label: 'Remote Support unit-test coverage', detail: 'Improved across four sprints.' },
+      { value: '48 hrs', label: 'Release response SLA', detail: 'Supported production triage and coordinated release fixes.' }
+    ],
     footnote: 'Contributing as a hands-on SDK engineer across client discussions, implementation, debugging, testing, and production readiness.'
   },
   {
@@ -65,6 +69,12 @@ export const PHONE_ROLES = [
         text: 'Contributed Moto Secure enhancements including Phishing Detection, Firmware Shield, and Secure Lock; conducted FOSSA license-compliance scans and collaborated with teams across the US, Brazil, and China.'
       }
     ],
-    footnote: 'Additional impact: resolved a P0 voicemail transaction defect, eliminating 2M+ redundant T-Mobile server requests per region; received the MBG Bravo Award and placed second in Motorola’s hackathon.'
+    achievements: [
+      { value: '75%', label: 'Faster Verizon video-call connection', detail: 'Reduced connection time from 2,455 ms to 738 ms.' },
+      { value: '2M+', label: 'Fewer server requests per region', detail: 'Resolved a P0 voicemail transaction defect affecting T-Mobile.' },
+      { value: '35%', label: 'Higher stylus-device engagement', detail: 'Contributed to the increase through Moto Notes Sketch-to-Image.' },
+      { value: 'Awards', label: 'MBG Bravo Award · Hackathon runner-up', detail: 'Recognized for contributions and placed second in Motorola’s hackathon.' }
+    ],
+    footnote: 'Contributions spanned Android platform engineering, AI-powered experiences, security, and global product delivery.'
   }
 ];
