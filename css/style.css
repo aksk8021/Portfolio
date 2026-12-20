@@ -1171,8 +1171,7 @@ h1 {
 .fold-right-pane {
   width: var(--fold-right-w);
   border-radius: 6px 20px 20px 6px;
-  background: #140909;
-  cursor: pointer;
+  background: var(--sb-desk, #d8d1c7);
 }
 
 /* Machined center hinge spine */
@@ -1223,14 +1222,14 @@ h1 {
   border-radius: 20px;
 }
 
-.foldable-device.is-folded[data-cover-view="photo"] .fold-left-pane {
+.foldable-device.is-folded[data-cover-view="about"] .fold-left-pane {
   width: 0;
   opacity: 0;
   transform: rotateY(70deg);
   pointer-events: none;
 }
 
-.foldable-device.is-folded[data-cover-view="photo"] .fold-right-pane {
+.foldable-device.is-folded[data-cover-view="about"] .fold-right-pane {
   border-radius: 20px;
 }
 
@@ -2005,11 +2004,56 @@ h1 {
 .right-about-view {
   display: flex;
   flex-direction: column;
-  gap: 11px;
-  padding: 44px 16px 14px;
+  gap: 10px;
+  padding: 40px 14px 12px;
   background:
     radial-gradient(circle at 80% 0%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 46%),
     var(--bg);
+}
+
+.right-snap-edu {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 11px 12px;
+  border-radius: 13px;
+  border: 1px solid var(--border);
+  background: var(--surface-glass);
+}
+
+.right-snap-edu strong {
+  font: 700 14.5px/1.2 "Space Grotesk", sans-serif;
+  color: var(--text);
+}
+
+.right-snap-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.right-snap-tile {
+  padding: 10px 11px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-glass);
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.right-snap-tile:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.right-snap-tile .mono-label {
+  font-size: 7.5px;
+}
+
+.right-snap-tile strong {
+  display: block;
+  margin-top: 4px;
+  font: 600 12px/1.2 "Space Grotesk", sans-serif;
+  color: var(--text);
 }
 
 .right-about-view h3 {
@@ -2227,20 +2271,68 @@ h1 {
 /* =========================================================
    PAGE 01: ABOUT
    ========================================================= */
+.about-arcs {
+  opacity: 0.34;
+}
+
+.about-arc-ring {
+  transform-origin: 320px 480px;
+}
+
+.about-arc-node {
+  offset-path: path("M -60 660 C 300 480, 620 220, 1020 300 S 1440 160, 1660 280");
+  animation: nodeTravel 13s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  filter: drop-shadow(0 0 8px currentColor);
+}
+
 .about-layout {
   display: grid;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   align-items: center;
   align-content: center;
-  gap: clamp(36px, 6vw, 110px);
+  gap: clamp(36px, 5.5vw, 96px);
 }
 
 .about-accent-note {
-  margin-top: clamp(24px, 4vh, 44px);
-  padding: 18px 20px;
-  border-left: 2px solid var(--accent);
-  background: color-mix(in srgb, var(--surface-elevated) 50%, transparent);
-  max-width: 400px;
+  position: relative;
+  margin-top: clamp(22px, 3.6vh, 40px);
+  padding: 18px 20px 18px 22px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  max-width: 420px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.14);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+}
+
+.about-accent-note:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+}
+
+.about-accent-rail {
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 0;
+  width: 2px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--accent) 36%, transparent);
+  overflow: hidden;
+}
+
+.about-accent-rail i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 26px;
+  border-radius: 99px;
+  background: linear-gradient(to bottom, transparent, var(--accent-strong));
+  box-shadow: 0 0 10px var(--plane-glow);
+  animation: packetFlow 3.8s ease-in-out infinite;
 }
 
 .about-accent-note p {
@@ -2256,14 +2348,14 @@ h1 {
 }
 
 .about-copy p {
-  margin-bottom: clamp(12px, 2vh, 20px);
-  font-size: clamp(14.5px, 1.12vw, 16.5px);
-  line-height: 1.75;
+  margin-bottom: clamp(12px, 2vh, 19px);
+  font-size: clamp(14.5px, 1.08vw, 16px);
+  line-height: 1.72;
 }
 
 .about-copy .lead {
   color: var(--text);
-  font: 500 clamp(20px, 2vw, 28px)/1.42 "Space Grotesk", sans-serif;
+  font: 500 clamp(20px, 1.9vw, 27px)/1.4 "Space Grotesk", sans-serif;
   letter-spacing: -0.025em;
 }
 
@@ -2271,15 +2363,17 @@ h1 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
-  margin-top: clamp(20px, 3.2vh, 36px);
+  margin-top: clamp(20px, 3vh, 34px);
 }
 
 .fact-card {
   padding: 18px;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 12px;
   background: var(--surface-glass);
-  backdrop-filter: blur(12px);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.12);
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
 }
 

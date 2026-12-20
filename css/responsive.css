@@ -91,6 +91,24 @@
     font-size: clamp(32px, 3.6vw, 52px);
   }
 
+  .about-copy p {
+    font-size: 13.5px;
+    line-height: 1.62;
+    margin-bottom: 11px;
+  }
+
+  .about-copy .lead {
+    font-size: clamp(18px, 1.7vw, 22px);
+  }
+
+  .about-facts {
+    margin-top: 16px;
+  }
+
+  .fact-card {
+    padding: 13px 14px;
+  }
+
   .experience-card {
     padding: 20px 26px;
   }
@@ -241,7 +259,7 @@
   }
 
   .foldable-device[data-cover-view="app"] .fold-right-pane,
-  .foldable-device[data-cover-view="photo"] .fold-left-pane {
+  .foldable-device[data-cover-view="about"] .fold-left-pane {
     width: 0;
     opacity: 0;
     pointer-events: none;

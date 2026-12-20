@@ -96,20 +96,21 @@ function initExternalAssets() {
     link.classList.remove('is-unconfigured');
   });
 
-  const image = document.querySelector('[data-profile-image]');
   const imageUrl = googleDriveImageUrl(PORTFOLIO_CONFIG.profileImageUrl);
-  if (image && imageUrl && image.getAttribute('src') !== imageUrl) {
-    image.src = imageUrl;
-  }
-  if (image) {
-    const frame = image.closest('.portrait-frame');
-    const markLoaded = () => frame?.classList.add('is-loaded');
-    if (image.complete && image.naturalWidth > 0) markLoaded();
-    else {
-      image.addEventListener('load', markLoaded, { once: true });
-      image.addEventListener('error', markLoaded, { once: true });
+  document.querySelectorAll('[data-profile-image]').forEach(image => {
+    if (imageUrl && image.getAttribute('src') !== imageUrl) {
+      image.src = imageUrl;
     }
-  }
+    const frame = image.closest('.portrait-frame');
+    if (frame) {
+      const markLoaded = () => frame.classList.add('is-loaded');
+      if (image.complete && image.naturalWidth > 0) markLoaded();
+      else {
+        image.addEventListener('load', markLoaded, { once: true });
+        image.addEventListener('error', markLoaded, { once: true });
+      }
+    }
+  });
 }
 
 function initPointerSpotlight() {
