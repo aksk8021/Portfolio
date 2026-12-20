@@ -1,0 +1,437 @@
+/* Hide center telemetry chip gently on medium desktops so left/right never crowd */
+@media (max-width: 1340px) {
+  .site-header {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .header-telemetry {
+    display: none;
+  }
+}
+
+/* Hide micro-numbers inside nav capsule on narrower laptops */
+@media (max-width: 1120px) {
+  .nav-num {
+    display: none;
+  }
+
+  .primary-nav a {
+    padding: 7px 11px;
+  }
+}
+
+/* Compact desktop laptops (short vertical height e.g. 1280x720) */
+@media (max-height: 760px) and (min-width: 941px) {
+  .page-content {
+    padding-top: 14px;
+    padding-bottom: 10px;
+  }
+
+  .section-heading {
+    margin-bottom: 18px;
+  }
+
+  h1 {
+    font-size: clamp(40px, 4.4vw, 66px);
+    margin-bottom: 12px;
+  }
+
+  .hero-intro {
+    margin-bottom: 16px;
+    font-size: 14.5px;
+    line-height: 1.6;
+  }
+
+  .hero-links-row {
+    margin-top: 18px;
+    padding-top: 12px;
+  }
+
+  .hero-layout {
+    --fold-h: clamp(395px, calc(100svh - 210px), 468px);
+    --fold-left-w: clamp(248px, 19.8vw, 272px);
+    gap: clamp(20px, 2.6vw, 40px);
+  }
+
+  .ps-role-card {
+    padding: 9px 11px;
+  }
+
+  .ps-role-desc {
+    -webkit-line-clamp: 2;
+    font-size: 9.5px;
+    line-height: 1.35;
+  }
+
+  .ps-card-foot {
+    margin-top: 5px;
+    padding-top: 5px;
+  }
+
+  .ps-stack-card {
+    padding: 8px 10px;
+    gap: 5px;
+  }
+
+  .ps-widget-card {
+    padding: 10px 11px;
+  }
+
+  .ps-edu-card {
+    gap: 6px;
+  }
+
+  .edu-tab {
+    padding: 3.5px 6.5px;
+    font-size: 8px;
+  }
+
+  .section-heading h2,
+  .contact-copy h2 {
+    font-size: clamp(32px, 3.6vw, 52px);
+  }
+
+  .experience-card {
+    padding: 20px 26px;
+  }
+
+  .contribution-grid {
+    margin-top: 14px;
+    padding-top: 14px;
+    gap: 12px;
+  }
+
+  .contribution-item {
+    padding: 12px;
+  }
+
+  .expertise-card {
+    min-height: 245px;
+    padding: 22px;
+  }
+
+  .card-top {
+    margin-bottom: 18px;
+  }
+
+  .work-item {
+    padding: 14px 22px;
+  }
+
+  .contact-form {
+    padding: 20px 24px;
+    gap: 10px;
+  }
+
+  .contact-form textarea {
+    min-height: 74px;
+  }
+}
+
+/* Narrow desktop / large tablet: stack foldable cleanly centered under headline */
+@media (max-width: 1180px) and (min-width: 941px) {
+  .hero-layout {
+    --fold-h: 440px;
+    --fold-left-w: 256px;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 20px;
+  }
+
+  .hero-copy {
+    justify-self: center;
+    text-align: center;
+    max-width: 720px;
+  }
+
+  .hero-intro {
+    margin-inline: auto;
+  }
+
+  .hero-actions,
+  .hero-links-row {
+    justify-content: center;
+  }
+
+  .foldable-stage {
+    justify-self: center;
+  }
+}
+
+/* Tablet breakpoint: collapse nav cleanly */
+@media (max-width: 940px) {
+  .site-header {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .menu-toggle {
+    display: grid;
+  }
+
+  .nav-indicator {
+    display: none;
+  }
+
+  .primary-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 10px clamp(20px, 4vw, 32px) 18px;
+    border-radius: 0;
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    background: var(--header-bg);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  }
+
+  .primary-nav.is-open {
+    display: flex;
+  }
+
+  .primary-nav a {
+    padding: 13px 4px;
+    border-radius: 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+
+  .primary-nav a:last-child {
+    border-bottom: 0;
+  }
+
+  .section-shell {
+    padding-left: clamp(20px, 4vw, 40px);
+    padding-right: clamp(46px, 6vw, 68px);
+  }
+
+  .page-section {
+    height: auto;
+    min-height: 100svh;
+  }
+
+  .hero-layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .foldable-stage {
+    justify-self: center;
+    width: 100%;
+  }
+
+  .foldable-device {
+    height: 510px;
+  }
+
+  .fold-hinge {
+    display: none;
+  }
+
+  .fold-left-pane,
+  .fold-right-pane {
+    width: min(84vw, 310px);
+    border-radius: 20px;
+  }
+
+  .foldable-device[data-cover-view="app"] .fold-right-pane,
+  .foldable-device[data-cover-view="photo"] .fold-left-pane {
+    width: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .fold-toggle-btn {
+    display: none;
+  }
+
+  .cover-view-switch {
+    display: inline-flex;
+  }
+
+  .bottomline-center {
+    display: none;
+  }
+
+  .about-layout,
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .about-facts,
+  .contribution-grid,
+  .expertise-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .section-heading-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .runway-waypoints {
+    display: none;
+  }
+
+  .runway-scroll {
+    right: 4px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+  .site-header {
+    height: 62px;
+    padding-inline: 14px;
+  }
+
+  .brand-dock {
+    padding: 4px 10px 4px 4px;
+    gap: 8px;
+  }
+
+  .brand-name {
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+  }
+
+  .brand-role {
+    display: none;
+  }
+
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+    font-size: 9.5px;
+  }
+
+  .header-actions {
+    gap: 8px;
+  }
+
+  .resume-cta {
+    display: none;
+  }
+
+  .theme-switch {
+    width: 56px;
+    height: 32px;
+  }
+
+  .switch-thumb {
+    width: 24px;
+    height: 24px;
+    transform: translate3d(24px, 0, 0);
+  }
+
+  :root[data-theme="light"] .switch-thumb {
+    transform: translate3d(0, 0, 0);
+  }
+
+  .page-section {
+    padding-top: 62px;
+  }
+
+  .section-shell {
+    padding-left: 18px;
+    padding-right: 40px;
+  }
+
+  .page-content {
+    padding-top: 26px;
+    padding-bottom: 22px;
+  }
+
+  .bento-dual,
+  .about-facts,
+  .contribution-grid,
+  .expertise-grid,
+  .form-row-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .expertise-card {
+    min-height: auto;
+  }
+
+  .experience-card {
+    padding: 20px;
+  }
+
+  .experience-topline {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .work-item {
+    grid-template-columns: 30px minmax(0, 1fr) 32px;
+    gap: 12px;
+    padding: 18px 16px;
+  }
+
+  .work-arrow {
+    width: 32px;
+    height: 32px;
+    font-size: 15px;
+  }
+
+  .site-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-block: 16px;
+    gap: 10px;
+  }
+
+  .runway-scroll {
+    top: 70px;
+    right: 2px;
+    bottom: 10px;
+  }
+
+  .runway-track {
+    width: 22px;
+  }
+
+  .runway-track::before {
+    width: 8px;
+  }
+
+  .plane-scroll-thumb {
+    width: 22px;
+    height: 29px;
+  }
+
+  .plane-scroll-thumb img {
+    width: 16px;
+    height: 20px;
+  }
+}
+
+@media (max-width: 420px) {
+  h1 {
+    font-size: clamp(38px, 11vw, 48px);
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .bottomline-left span:not(:first-child) {
+    display: none;
+  }
+
+  .page-bottomline {
+    font-size: 9px;
+    letter-spacing: 0.1em;
+  }
+}
