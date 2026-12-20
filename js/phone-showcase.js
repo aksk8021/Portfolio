@@ -34,11 +34,30 @@ function renderRolesRecycler(listEl, countEl) {
     .join('');
 
   listEl.dataset.count = String(count);
-  const scrollable = count >= 4;
-  listEl.classList.toggle('is-scrollable', scrollable);
+  const fixedScrollMode = count >= 4;
+  listEl.classList.toggle('is-scrollable', fixedScrollMode);
 
-  if (countEl) {
-    countEl.textContent = `${count} ${count === 1 ? 'ENTRY' : 'ENTRIES'}${scrollable ? ' · SCROLL' : ''}`;
+  const syncRoleMeta = () => {
+    const overflows = listEl.scrollHeight > listEl.clientHeight + 1;
+    const showScroll = fixedScrollMode || overflows;
+    if (countEl) {
+      countEl.textContent = `${count} ${count === 1 ? 'ENTRY' : 'ENTRIES'}${showScroll ? ' · SCROLL' : ''}`;
+    }
+  };
+
+  syncRoleMeta();
+  requestAnimationFrame(syncRoleMeta);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(syncRoleMeta);
+  }
+  if ('ResizeObserver' in window) {
+    if (listEl._roleResizeObserver) listEl._roleResizeObserver.disconnect();
+    const ro = new ResizeObserver(syncRoleMeta);
+    ro.observe(listEl);
+    listEl._roleResizeObserver = ro;
+  } else if (!listEl._roleResizeBound) {
+    window.addEventListener('resize', syncRoleMeta, { passive: true });
+    listEl._roleResizeBound = true;
   }
 }
 

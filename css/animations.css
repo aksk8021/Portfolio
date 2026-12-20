@@ -203,6 +203,10 @@ textarea:focus-visible,
   .portrait-stage,
   .arc-node-a,
   .about-arc-node,
+  .exp-arc-node,
+  .skills-arc-node,
+  .work-arc-node,
+  .contact-arc-node,
   .about-accent-rail i {
     transform: none !important;
   }
