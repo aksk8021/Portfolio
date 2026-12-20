@@ -13,6 +13,7 @@ export function initScrollEngine({ onActiveSectionChange } = {}) {
   let activeId = sections[0]?.id || 'home';
   let pagedMode = false;
   let animating = false;
+  let pendingResizeCheck = false;
   let rafScroll = 0;
   let rafVisual = 0;
   let visualRatio = 0;
@@ -85,7 +86,14 @@ export function initScrollEngine({ onActiveSectionChange } = {}) {
     }
   };
 
-  const cancelScroll = () => {
+  const flushPendingResizeCheck = () => {
+    if (!pendingResizeCheck) return;
+    pendingResizeCheck = false;
+    evaluatePagedMode();
+    scheduleVisuals();
+  };
+
+  const cancelScroll = (runPendingResize = true) => {
     if (rafScroll) {
       cancelAnimationFrame(rafScroll);
       rafScroll = 0;
@@ -94,6 +102,7 @@ export function initScrollEngine({ onActiveSectionChange } = {}) {
       animating = false;
       root.classList.remove('is-gliding');
     }
+    if (runPendingResize) flushPendingResizeCheck();
   };
 
   // Water-like silky deceleration curve
@@ -104,17 +113,21 @@ export function initScrollEngine({ onActiveSectionChange } = {}) {
     const clampedTarget = Math.max(0, Math.min(maxScroll, targetY));
 
     if (reducedMotion.matches || duration <= 0) {
-      cancelScroll();
+      cancelScroll(false);
       window.scrollTo({ top: clampedTarget, behavior: 'auto' });
+      flushPendingResizeCheck();
+      scheduleVisuals();
       onComplete?.();
       return;
     }
 
-    cancelScroll();
+    cancelScroll(false);
     const startY = window.scrollY;
     const distance = clampedTarget - startY;
     if (Math.abs(distance) < 1) {
       window.scrollTo({ top: clampedTarget, behavior: 'auto' });
+      flushPendingResizeCheck();
+      scheduleVisuals();
       onComplete?.();
       return;
     }
@@ -135,6 +148,8 @@ export function initScrollEngine({ onActiveSectionChange } = {}) {
         rafScroll = 0;
         animating = false;
         root.classList.remove('is-gliding');
+        flushPendingResizeCheck();
+        scheduleVisuals();
         onComplete?.();
       }
     };
@@ -314,7 +329,11 @@ export function initScrollEngine({ onActiveSectionChange } = {}) {
   const scheduleResizeCheck = () => {
     window.clearTimeout(resizeTimer);
     resizeTimer = window.setTimeout(() => {
-      if (animating) return;
+      if (animating) {
+        pendingResizeCheck = true;
+        return;
+      }
+      pendingResizeCheck = false;
       evaluatePagedMode();
       scheduleVisuals();
     }, 180);
@@ -326,6 +345,8 @@ export function initScrollEngine({ onActiveSectionChange } = {}) {
   }
 
   reducedMotion.addEventListener?.('change', () => {
+    if (reducedMotion.matches && animating) cancelScroll(false);
+    pendingResizeCheck = false;
     evaluatePagedMode();
     scheduleVisuals();
   });
