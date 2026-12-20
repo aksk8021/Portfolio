@@ -62,7 +62,7 @@ export const PHONE_ROLES = [
       },
       {
         label: 'AOSP, PERFORMANCE & RELIABILITY',
-        text: 'Reduced Verizon video-call connection time by 75% (2,455 ms to 738 ms), designed palm-rejection and multi-input handling in AOSP Canvas, and enhanced Native Visual Voicemail with biometric authentication and backup/restore.'
+        text: 'Reduced Verizon video-call connection time by approximately 70% (2,455 ms to 738 ms), designed palm-rejection and multi-input handling in AOSP Canvas, and enhanced Native Visual Voicemail with biometric authentication and backup/restore.'
       },
       {
         label: 'SECURITY & GLOBAL DELIVERY',
@@ -70,7 +70,7 @@ export const PHONE_ROLES = [
       }
     ],
     achievements: [
-      { value: '75%', label: 'Faster Verizon video-call connection', detail: 'Reduced connection time from 2,455 ms to 738 ms.' },
+      { value: '70%', label: 'Faster Verizon video-call connection', detail: 'Reduced connection time from 2,455 ms to 738 ms.' },
       { value: '2M+', label: 'Fewer server requests per region', detail: 'Resolved a P0 voicemail transaction defect affecting T-Mobile.' },
       { value: '35%', label: 'Higher stylus-device engagement', detail: 'Contributed to the increase through Moto Notes Sketch-to-Image.' },
       { value: '2 recognitions', label: 'MBG Bravo Award · Hackathon runner-up', detail: 'Received the Bravo Award and placed second in Motorola’s hackathon.' }
