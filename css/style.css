@@ -1477,9 +1477,10 @@ h1 {
 
 .ps-card-top {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 6px;
+  gap: 4px 6px;
   margin-bottom: 5px;
 }
 
@@ -1512,9 +1513,10 @@ h1 {
 
 .ps-card-foot {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 6px;
+  gap: 4px 6px;
   margin-top: 8px;
   padding-top: 8px;
   border-top: 1px solid var(--border);
@@ -2477,6 +2479,7 @@ h1 {
 
 .exp-tab {
   position: relative;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: stretch;
@@ -2543,9 +2546,10 @@ h1 {
 .exp-tab-top,
 .exp-tab-foot {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px 8px;
 }
 
 .exp-tab-main {
@@ -2706,6 +2710,7 @@ h1 {
 .contribution-item,
 .exp-overview-item {
   min-width: 0;
+  overflow-wrap: break-word;
   scroll-snap-align: start;
   padding: 14px 15px;
   border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
