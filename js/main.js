@@ -6,7 +6,8 @@ import { initContactForm } from './contact.js';
 import { initPhoneShowcase } from './phone-showcase.js';
 import { initExperienceTabs } from './experience-tabs.js';
 import { initDynamicHeadline } from './dynamic-headline.js';
-import { SITE_PROFILE, SITE_SECTIONS, PORTFOLIO_CONFIG } from './config.js';
+import { SITE_PROFILE, SITE_SECTIONS } from './config/site.js';
+import { PORTFOLIO_CONFIG } from './config/contact.js';
 
 // Expose global references for easy inspection or external snippets
 window.SITE_PROFILE = SITE_PROFILE;
