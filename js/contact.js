@@ -106,6 +106,13 @@ export function initContactForm() {
   initTopicChips(form);
   initMessageCounter(form);
 
+  const messageInput = form.querySelector('#contact-message');
+  const emailInput = form.querySelector('#contact-email');
+  const nameInput = form.querySelector('#contact-name');
+  const subjectInput = form.querySelector('#contact-subject');
+  let firstInteractionAt = 0;
+  form.addEventListener('input', () => { if (!firstInteractionAt) firstInteractionAt = Date.now(); }, { once: true });
+
   const setStatus = (text, kind = '') => {
     status.textContent = text;
     status.classList.toggle('is-success', kind === 'success');
@@ -116,7 +123,42 @@ export function initContactForm() {
     event.preventDefault();
     setStatus('');
 
+    const honeypot = form.querySelector('[name="_gotcha"]');
+    if (honeypot?.value.trim()) return;
     if (!form.reportValidity()) return;
+
+    const email = emailInput?.value.trim() || '';
+    const message = messageInput?.value.trim() || '';
+    const subject = subjectInput?.value.trim() || '';
+    const name = nameInput?.value.trim() || '';
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/;
+    const blockedTerms = /\b(?:fuck|f[u*]ck|shit|sh[i1]t|bitch|b[i1]tch|asshole|bastard|motherfucker)\b/i;
+    const spamPatterns = /(?:buy\s+now|guaranteed\s+profit|casino\s+bonus|crypto\s+investment|seo\s+backlinks|click\s+this\s+link)/i;
+    const urlCount = (message.match(/https?:\/\//gi) || []).length;
+
+    if (!emailPattern.test(email)) {
+      emailInput?.setCustomValidity('Enter a valid email address.');
+      emailInput?.reportValidity();
+      emailInput?.setCustomValidity('');
+      return;
+    }
+    if (name.length < 2 || name.length > 80 || subject.length > 120 || message.length < 10 || message.length > 2000) {
+      setStatus('Please check the name, subject, and message length before sending.', 'error');
+      return;
+    }
+    if (blockedTerms.test([name, subject, message].join(' '))) {
+      setStatus('Please revise the message and keep the language professional.', 'error');
+      return;
+    }
+    if (spamPatterns.test(message) || urlCount > 2) {
+      setStatus('This message looks like unsolicited promotion. Please remove promotional links or content.', 'error');
+      return;
+    }
+    if (firstInteractionAt && Date.now() - firstInteractionAt < 1800) {
+      setStatus('Please take a moment to review your message before sending.', 'error');
+      return;
+    }
+
     const endpoint = PORTFOLIO_CONFIG.formspreeEndpoint;
     if (!endpoint || endpoint === 'FORMSPREE_ENDPOINT') {
       setStatus('Contact form setup is incomplete. Please use the email link instead.', 'error');
