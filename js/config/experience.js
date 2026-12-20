@@ -73,7 +73,7 @@ export const PHONE_ROLES = [
       { value: '75%', label: 'Faster Verizon video-call connection', detail: 'Reduced connection time from 2,455 ms to 738 ms.' },
       { value: '2M+', label: 'Fewer server requests per region', detail: 'Resolved a P0 voicemail transaction defect affecting T-Mobile.' },
       { value: '35%', label: 'Higher stylus-device engagement', detail: 'Contributed to the increase through Moto Notes Sketch-to-Image.' },
-      { value: 'Awards', label: 'MBG Bravo Award · Hackathon runner-up', detail: 'Recognized for contributions and placed second in Motorola’s hackathon.' }
+      { value: '2 recognitions', label: 'MBG Bravo Award · Hackathon runner-up', detail: 'Received the Bravo Award and placed second in Motorola’s hackathon.' }
     ],
     footnote: 'Contributions spanned Android platform engineering, AI-powered experiences, security, and global product delivery.'
   }
