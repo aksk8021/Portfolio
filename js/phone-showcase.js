@@ -422,19 +422,44 @@ export function initPhoneShowcase() {
     if (sourceEvent) spawnFocusPulse(screen, sourceEvent);
   };
 
+  const leftPane = foldable.querySelector('.fold-left-pane');
+  const rightPane = foldable.querySelector('.fold-right-pane');
+
+  const syncPaneAccessibility = (pane, hidden) => {
+    if (!pane) return;
+    pane.setAttribute('aria-hidden', String(hidden));
+    if ('inert' in pane) pane.inert = hidden;
+  };
+
   const syncFoldState = () => {
+    const isUnfolded = !isFolded;
     foldable.classList.toggle('is-folded', isFolded);
     if (heroLayout) heroLayout.classList.toggle('is-device-folded', isFolded);
     foldable.dataset.coverView = coverMode;
-    if (foldToggle) foldToggle.setAttribute('aria-pressed', String(isFolded));
+
+    if (foldToggle) {
+      foldToggle.setAttribute('aria-pressed', String(isUnfolded));
+      foldToggle.setAttribute(
+        'aria-label',
+        isFolded
+          ? 'Unfold device to show both App and About screens'
+          : 'Fold device to show a single cover screen'
+      );
+    }
     if (foldLabel) foldLabel.textContent = isFolded ? 'Unfold device' : 'Fold device';
+
     if (coverSwitch) {
+      coverSwitch.hidden = !isFolded;
+      coverSwitch.setAttribute('aria-hidden', String(!isFolded));
       coverSwitch.querySelectorAll('button').forEach(btn => {
         const selected = btn.dataset.coverMode === coverMode;
         btn.classList.toggle('is-active', selected);
         btn.setAttribute('aria-pressed', String(selected));
       });
     }
+
+    syncPaneAccessibility(leftPane, isFolded && coverMode === 'about');
+    syncPaneAccessibility(rightPane, isFolded && coverMode === 'app');
   };
 
   // Isolate mouse-wheel scrolling inside scrollable phone lists so page paging doesn't hijack it
@@ -481,8 +506,8 @@ export function initPhoneShowcase() {
   if (coverSwitch) {
     coverSwitch.addEventListener('click', event => {
       const btn = event.target.closest('button[data-cover-mode]');
-      if (!btn) return;
-      coverMode = btn.dataset.coverMode;
+      if (!btn || !isFolded) return;
+      coverMode = btn.dataset.coverMode === 'about' ? 'about' : 'app';
       syncFoldState();
     });
   }
