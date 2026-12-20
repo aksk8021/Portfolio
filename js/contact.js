@@ -110,8 +110,6 @@ export function initContactForm() {
   const emailInput = form.querySelector('#contact-email');
   const nameInput = form.querySelector('#contact-name');
   const subjectInput = form.querySelector('#contact-subject');
-  let firstInteractionAt = 0;
-  form.addEventListener('input', () => { if (!firstInteractionAt) firstInteractionAt = Date.now(); }, { once: true });
 
   const setStatus = (text, kind = '') => {
     status.textContent = text;
@@ -154,16 +152,15 @@ export function initContactForm() {
       setStatus('This message looks like unsolicited promotion. Please remove promotional links or content.', 'error');
       return;
     }
-    if (firstInteractionAt && Date.now() - firstInteractionAt < 1800) {
-      setStatus('Please take a moment to review your message before sending.', 'error');
-      return;
-    }
-
     const endpoint = PORTFOLIO_CONFIG.formspreeEndpoint;
     if (!endpoint || endpoint === 'FORMSPREE_ENDPOINT') {
       setStatus('Contact form setup is incomplete. Please use the email link instead.', 'error');
       return;
     }
+
+    // Keep the configured inbox endpoint on the form itself as a progressive fallback.
+    form.action = endpoint;
+    form.method = 'POST';
 
     const submit = form.querySelector('[type="submit"]');
     const original = submit.innerHTML;
