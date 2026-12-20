@@ -53,6 +53,27 @@ function buildPanelHtml(role, index) {
       </div>
     `;
 
+  const achievements = Array.isArray(role.achievements) ? role.achievements.filter(Boolean) : [];
+  const achievementsHtml = achievements.length
+    ? `
+      <section class="achievement-section" aria-label="Key achievements">
+        <div class="achievement-heading">
+          <span class="fact-label">SELECTED ACHIEVEMENTS</span>
+          <span class="achievement-rule" aria-hidden="true"></span>
+        </div>
+        <div class="achievement-grid">
+          ${achievements.map(item => `
+            <article class="achievement-item">
+              <strong>${escapeHtml(item.value)}</strong>
+              <span>${escapeHtml(item.label)}</span>
+              ${item.detail ? `<p>${escapeHtml(item.detail)}</p>` : ''}
+            </article>
+          `).join('')}
+        </div>
+      </section>
+    `
+    : '';
+
   const footnoteHtml = role.footnote
     ? `<p class="experience-footnote">${escapeHtml(role.footnote)}</p>`
     : '';
@@ -75,6 +96,7 @@ function buildPanelHtml(role, index) {
     </div>
     ${summary ? `<p class="experience-summary">${escapeHtml(summary)}</p>` : ''}
     ${detailsHtml}
+    ${achievementsHtml}
     ${footnoteHtml}
   `;
 }

@@ -1,0 +1,502 @@
+<section class="page-section hero" id="home" data-page-index="0" data-page-label="Intro" aria-labelledby="hero-title">
+      <!-- Subtle sweeping aviation/orbital contour arcs connecting left -> center -> right -->
+      <svg class="hero-arcs" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="arcGradA" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="currentColor" stop-opacity="0" />
+            <stop offset="48%" stop-color="currentColor" stop-opacity="0.38" />
+            <stop offset="100%" stop-color="currentColor" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="arcGradB" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="currentColor" stop-opacity="0" />
+            <stop offset="55%" stop-color="currentColor" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="currentColor" stop-opacity="0.02" />
+          </linearGradient>
+        </defs>
+        <path class="arc-line arc-primary" d="M -60 720 C 320 560, 560 180, 990 250 S 1440 120, 1660 220" stroke="url(#arcGradA)" />
+        <path class="arc-line arc-dashed" d="M -40 240 C 360 110, 680 610, 1080 510 S 1430 690, 1660 440" stroke="url(#arcGradB)" />
+        <circle class="arc-ring" cx="920" cy="450" r="290" stroke="currentColor" />
+        <circle class="arc-ring arc-ring-outer" cx="920" cy="450" r="420" stroke="currentColor" />
+        <circle class="arc-node arc-node-a" cx="0" cy="0" r="3.5" fill="currentColor" />
+      </svg>
+
+      <div class="section-watermark" aria-hidden="true" data-site-initials>AKSK</div>
+
+      <div class="section-shell page-content hero-layout is-device-folded" id="hero-layout">
+        <!-- LEFT COLUMN: Identity, Headline & CTAs -->
+        <div class="hero-copy">
+          <p class="eyebrow eyebrow-pill" data-stagger="1">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>SOFTWARE ENGINEER</span>
+            <span class="eyebrow-slash" aria-hidden="true">/</span>
+            <span>PLATFORM &amp; INTEGRATION</span>
+          </p>
+
+          <h1 id="hero-title" data-stagger="2">
+            <span class="headline-line">Engineering</span>
+            <span class="headline-line">systems.</span>
+            <span class="headline-line accent-line headline-gradient" id="dynamic-headline">Creating impact.</span>
+          </h1>
+
+          
+          <p class="hero-intro" data-stagger="3">
+            I'm <strong data-site-name>Ankit Kumar Singh</strong>, an Engineer passionate about building products that make a meaningful impact on people's lives worldwide. I enjoy developing meaningful features, improving existing experiences, and solving complex engineering problems. Driven by curiosity, I continuously explore new technologies and broaden my understanding of product and system design to create reliable solutions with real-world value.
+          </p>
+
+
+          <div class="hero-actions" data-stagger="4">
+            <a class="button button-primary resume-link" data-resume-link href="#contact" target="_blank" rel="noopener noreferrer">
+              <span>View resume</span>
+              <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+            </a>
+            <a class="button button-outline" href="#work" data-scroll-target="work">
+              <span data-section-label="work">Projects</span>
+              <i data-lucide="arrow-down-right" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          <div class="hero-links-row" data-stagger="5">
+            <a data-site-linkedin href="https://www.linkedin.com/in/ankit-kumar-singh-a76886201/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a data-site-github href="https://github.com/aksk8021" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a data-site-leetcode href="https://leetcode.com/u/863Aksk/" target="_blank" rel="noopener noreferrer">LeetCode ↗</a>
+            <a data-site-email href="mailto:863ankit@gmail.com">Mail ↗</a>          
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: Book-Foldable Android Flagship (App Screen + Hinge + Portrait/About) -->
+        <div class="foldable-stage" data-stagger="3" aria-label="Interactive foldable Android device showcase">
+          <div class="foldable-glow" aria-hidden="true"></div>
+
+          <div class="foldable-device is-folded" id="foldable-device" data-cover-view="app">
+            <span class="phone-btn phone-btn-vol" aria-hidden="true"></span>
+            <span class="phone-btn phone-btn-pwr" aria-hidden="true"></span>
+
+            <div class="fold-shell">
+              <!-- LEFT INNER DISPLAY: Dynamic Android Launcher -->
+              <div class="fold-pane fold-left-pane">
+                <div class="phone-screen" id="phone-screen" role="button" tabindex="0"
+                  aria-label="Interactive Android screen. Tap or press Enter to cycle through roles, capabilities, and education.">
+                  <!-- Punch-hole Android status bar -->
+                  <div class="phone-statusbar" aria-hidden="true">
+                    <span class="phone-clock" id="phone-clock">09:41</span>
+                    <span class="phone-camera"></span>
+                    <span class="phone-sys-icons">
+                      <span class="phone-signal">5G</span>
+                      <span class="phone-battery"><i></i></span>
+                    </span>
+                  </div>
+
+                  <!-- 3-Screen Launcher Viewport -->
+                  <div class="phone-viewport">
+                    <!-- Screen 1: Dynamic RecyclerView Roles -->
+                    <article class="phone-slide is-active" data-phone-slide="0" aria-hidden="false">
+                      <div class="ps-head">
+                        <span class="mono-label">PROFESSIONAL EXPERIENCE</span>
+                        <span class="mono-meta accent-meta" id="phone-roles-count">2 ENTRIES</span>
+                      </div>
+
+                      <div class="ps-role-recycler" id="phone-roles-list" data-count="2" aria-label="Work experience roles"></div>
+
+                      <a class="ps-action-link" href="#experience" data-scroll-target="experience">
+                        <span>Open full experience</span>
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    </article>
+
+                    <!-- Screen 2: Engineering Capabilities (chips nested cleanly INSIDE each tile) -->
+                    <article class="phone-slide is-next"
+                            data-phone-slide="1"
+                            aria-hidden="true">
+
+                      <div class="ps-head">
+                        <span class="mono-label">ENGINEERING EXPERTISE</span>
+                        <span class="mono-meta accent-meta">4 DOMAINS</span>
+                      </div>
+
+                      <div class="ps-stack-list">
+
+                        <!-- L4: Technical Ownership -->
+                        <div class="ps-stack-card">
+                          <div class="ps-stack-top">
+                            <span class="layer-idx">L4</span>
+                            <div class="ps-stack-title">
+                              <strong>Technical Ownership &amp; Delivery</strong>
+                              <span>LTM · Client &amp; Engineering Delivery</span>
+                            </div>
+                          </div>
+                          <div class="ps-inner-chips">
+                            <span>Requirement Discovery</span>
+                            <span>Solution Design</span>
+                            <span>Stakeholder Management</span>
+                            <span>Release Governance</span>
+                          </div>
+                        </div>
+
+                        <!-- L3: AI Engineering -->
+                        <div class="ps-stack-card">
+                          <div class="ps-stack-top">
+                            <span class="layer-idx">L3</span>
+                            <div class="ps-stack-title">
+                              <strong>AI &amp; Intelligent Applications</strong>
+                              <span>Motorola · AI Integration &amp; Automation</span>
+                            </div>
+                          </div>
+                          <div class="ps-inner-chips">
+                            <span>Sketch-to-Image</span>
+                            <span>Voice Processing</span>
+                            <span>Whisper / Vortex AI</span>
+                            <span>Vector Embeddings</span>
+                            <span>Semantic Search</span>
+                            <span>JIRA Automation</span>
+                          </div>
+                        </div>
+
+                        <!-- L2: Android Platform -->
+                        <div class="ps-stack-card">
+                          <div class="ps-stack-top">
+                            <span class="layer-idx">L2</span>
+                            <div class="ps-stack-title">
+                              <strong>Android Platform &amp; Systems</strong>
+                              <span>Motorola · Platform &amp; Carrier Engineering</span>
+                            </div>
+                          </div>
+                          <div class="ps-inner-chips">
+                            <span>AOSP</span>
+                            <span>Android Framework</span>
+                            <span>Telecom / IMS</span>
+                            <span>Carrier Customization</span>
+                            <span>System Applications</span>
+                            <span>ADB / Logcat</span>
+                          </div>
+                        </div>
+
+                        <!-- L1: SDK and Connectivity -->
+                        <div class="ps-stack-card">
+                          <div class="ps-stack-top">
+                            <span class="layer-idx">L1</span>
+                            <div class="ps-stack-title">
+                              <strong>SDK &amp; Connectivity Engineering</strong>
+                              <span>LTM &amp; Motorola · Application &amp; Integration</span>
+                            </div>
+                          </div>
+                          <div class="ps-inner-chips">
+                            <span>Android SDK</span>
+                            <span>Bluetooth / BLE</span>
+                            <span>Kotlin</span>
+                            <span>Java</span>
+                            <span>MVVM</span>
+                            <span>CI/CD</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <a class="ps-action-link"
+                        href="#skills"
+                        data-scroll-target="skills">
+                        <span data-section-label="skills" data-section-prefix="Explore full " data-section-format="lower">Explore full technical skills</span>
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    </article>
+
+                    <!-- Screen 3: Education & Built On -->
+                    <article class="phone-slide is-next" data-phone-slide="2" aria-hidden="true">
+                      <div class="ps-head">
+                        <span class="mono-label">ABOUT · EDUCATION</span>
+                        <span class="mono-meta">PROFILE</span>
+                      </div>
+
+                      <div class="ps-widget-stack">
+                        <div class="ps-widget-card ps-edu-card" data-phone-ignore-tap="true">
+                          <div class="ps-edu-header">
+                            <span class="mono-label">EDUCATION</span>
+                            <div class="edu-tabs" id="edu-tablist" role="tablist" aria-label="Education qualifications">
+                              <button type="button" class="edu-tab is-active" id="edu-tab-btech" role="tab" aria-selected="true" aria-controls="edu-tabpanel" tabindex="0">B.Tech</button>
+                              <button type="button" class="edu-tab" id="edu-tab-twelfth" role="tab" aria-selected="false" aria-controls="edu-tabpanel" tabindex="-1">12th</button>
+                              <button type="button" class="edu-tab" id="edu-tab-tenth" role="tab" aria-selected="false" aria-controls="edu-tabpanel" tabindex="-1">10th</button>
+                            </div>
+                          </div>
+                          <div class="edu-tabpanel" id="edu-tabpanel" role="tabpanel" aria-labelledby="edu-tab-btech" aria-live="polite">
+                            <div class="edu-panel-head">
+                              <strong class="edu-qual">Bachelor of Technology (B.Tech)</strong>
+                            </div>
+                            <span class="ps-sub edu-inst">CMR College of Engineering &amp; Technology</span>
+                            <div class="edu-meta-grid">
+                              <div class="edu-meta-item">
+                                <span class="mono-label">BOARD / UNIV</span>
+                                <span class="edu-meta-val">JNTUH</span>
+                              </div>
+                              <div class="edu-meta-item">
+                                <span class="mono-label">RESULT</span>
+                                <span class="edu-meta-val edu-result-val">CGPA: 8.88 / 10</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="ps-widget-card ps-widget-accent">
+                          <span class="mono-label">BUILT ON</span>
+                          <strong>Curiosity &amp; craft.</strong>
+                          <span class="ps-sub">Always in motion ↗</span>
+                        </div>
+
+                        <div class="ps-widget-grid">
+                          <div class="ps-widget-sm">
+                            <span class="mono-label">ROOTS</span>
+                            <strong>Varanasi</strong>
+                          </div>
+                          <div class="ps-widget-sm">
+                            <span class="mono-label">BASE</span>
+                            <strong>Bengaluru</strong>
+                          </div>
+                        </div>
+                      </div>
+
+                      <a class="ps-action-link" href="#about" data-scroll-target="about">
+                        <span>Read more about me</span>
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    </article>
+                  </div>
+
+                  <!-- Launcher Dock / Tap Indicator -->
+                  <div class="phone-footer">
+                    <div class="phone-nav-row" data-phone-ignore-tap="true">
+                      <div class="phone-tabs" role="tablist" aria-label="Phone preview screens">
+                        <button type="button" class="phone-tab-dot is-active" role="tab" aria-selected="true" aria-label="Show roles"></button>
+                        <button type="button" class="phone-tab-dot" role="tab" aria-selected="false" aria-label="Show engineering capabilities"></button>
+                        <button type="button" class="phone-tab-dot" role="tab" aria-selected="false" aria-label="Show education and craft"></button>
+                      </div>
+                      <span class="phone-step-counter" id="phone-step-counter">01 / 03</span>
+                    </div>
+                    <span class="phone-tap-hint" id="phone-tap-hint">Tap screen · Capabilities</span>
+                    <span class="phone-gesture-bar" aria-hidden="true"></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- CENTER MACHINED HINGE -->
+              <div class="fold-hinge" aria-hidden="true">
+                <span class="hinge-cap hinge-cap-top"></span>
+                <span class="hinge-spine"></span>
+                <span class="hinge-cap hinge-cap-bottom"></span>
+              </div>
+
+              <!-- RIGHT INNER DISPLAY: Vintage Scrapbook Personal Profile -->
+              <div class="fold-pane fold-right-pane" id="phone-right-pane" data-right-mode="about"
+                aria-label="Personal scrapbook about panel">
+                <div class="right-pane-topbar" data-phone-ignore-tap="true">
+                  <span class="phone-clock right-clock" id="phone-clock-right">09:41</span>
+                  <span class="right-pane-label">ABOUT · SCRAPBOOK</span>
+                </div>
+
+                <!-- Vintage Scrapbook Personal Profile (single-pane vertically scrollable) -->
+                <div class="right-about-view sb-desk" id="scrapbook-view" data-phone-ignore-tap="true" aria-label="Vintage scrapbook personal profile">
+                  <article class="sb-card" id="scrapbook-profile">
+                    <!-- Decorative torn kraft & newspaper scraps -->
+                    <span class="sb-scrap sb-scrap-kraft-tl" aria-hidden="true"></span>
+                    <span class="sb-scrap sb-scrap-news-tl" aria-hidden="true"></span>
+                    <span class="sb-scrap sb-scrap-kraft-br" aria-hidden="true"></span>
+                    <span class="sb-scrap sb-scrap-news-bl" aria-hidden="true"></span>
+
+                    <!-- 1. Top Row: Portrait (Left) + Identity & Details (Right) -->
+                    <div class="sb-hero-row">
+                      <div class="sb-photo-wrap">
+                        <span class="sb-photo-backing" aria-hidden="true"></span>
+                        <div class="sb-photo-frame">
+                          <img
+                            data-profile-image
+                            data-site-alt
+                            alt="Portrait of Ankit Kumar Singh"
+                            width="853"
+                            height="1280"
+                            referrerpolicy="no-referrer"
+                            decoding="async"
+                          >
+                        </div>
+                        <!-- Vintage hand-drawn sleeping sticker ("BUSY DOING NOTHING") -->
+                        <svg class="sb-sticker-flower" viewBox="0 0 112 72" role="img" aria-label="Busy doing nothing sticker">
+                          <!-- Slightly imperfect cream sticker backing -->
+                          <path d="M5 9 C 24 3, 86 2, 106 7 C 110 21, 110 51, 105 64 C 84 69, 26 70, 6 65 C 2 50, 2 22, 5 9 Z"
+                            fill="#f5efe4" stroke="#6b5244" stroke-width="1.6" stroke-linejoin="round" />
+                          <!-- Faint inner stamped border -->
+                          <path d="M9 12 C 28 7, 84 7, 102 11 C 105 23, 105 49, 101 61 C 82 65, 28 65, 10 61 C 7 49, 7 24, 9 12 Z"
+                            fill="none" stroke="#b89c78" stroke-width="0.9" stroke-dasharray="3 2.5" opacity="0.85" />
+
+                          <!-- Tiny hand-drawn wooden bed -->
+                          <g fill="none" stroke="#5c4335" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <!-- Headboard & footboard -->
+                            <path d="M21 18 L 21.5 46" />
+                            <path d="M21 20 C 24 19, 26 20, 26.5 23 L 26.5 38" />
+                            <path d="M90.5 30 L 90 46" />
+                            <!-- Frame rail & legs -->
+                            <path d="M21 41 C 44 40, 68 41.5, 90.5 40.5" />
+                            <path d="M21 45 L 21.5 47" />
+                            <path d="M89.8 45 L 89.8 47" />
+                          </g>
+
+                          <!-- Mattress base -->
+                          <path d="M22.5 35 C 45 34, 68 35, 89 34.5 L 89 40.5 C 67 41.2, 44 40.5, 22.5 40.5 Z"
+                            fill="#ebe3d5" stroke="#6b5244" stroke-width="1.2" stroke-linejoin="round" />
+
+                          <!-- Plump pillow -->
+                          <path d="M25.5 29.5 C 31 27, 40 27.5, 42 31.5 C 42.5 34, 39 36, 33 35.8 C 27 35.6, 24.5 33, 25.5 29.5 Z"
+                            fill="#fdfaf4" stroke="#6b5244" stroke-width="1.2" stroke-linejoin="round" />
+
+                          <!-- Peaceful sleeping head (side profile / relaxed closed eye) -->
+                          <path d="M37 25.5 C 41.5 24, 46 27, 45.2 31.2 C 44.5 34.2, 40.5 35.2, 37.5 33.8 C 35 32.5, 34.5 27.2, 37 25.5 Z"
+                            fill="#efe4d4" stroke="#5c4335" stroke-width="1.2" />
+                          <!-- Messy little hair tuft -->
+                          <path d="M35.5 29.5 C 35 26, 38.2 24.2, 41.8 25.2 C 40.8 26.8, 38 27, 36.8 29.2"
+                            fill="#5c4335" stroke="#5c4335" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" />
+                          <!-- Closed serene eye & soft smile -->
+                          <path d="M40.5 29.6 C 41.8 30.6, 43.2 30.5, 44.1 29.5" fill="none" stroke="#2b221e" stroke-width="1.05" stroke-linecap="round" />
+
+                          <!-- Cozy blanket / duvet pulled up over the body -->
+                          <path d="M43 32.5 C 51 28.5, 65 27.5, 76 29.5 C 83 30.8, 87 32.5, 88 35.5 C 76 36.2, 57 36, 43.5 35.6 C 42.5 35, 42.2 33.5, 43 32.5 Z"
+                            fill="#cbb9a3" stroke="#5c4335" stroke-width="1.3" stroke-linejoin="round" />
+                          <!-- Imperfect blanket fold creases -->
+                          <path d="M47 32.8 C 52 34, 55 32.5, 60 33.6" fill="none" stroke="#6b5244" stroke-width="0.9" stroke-linecap="round" />
+                          <path d="M68 30.5 C 71 32.8, 72.5 34.2, 74.5 35.2" fill="none" stroke="#6b5244" stroke-width="0.9" stroke-linecap="round" />
+                          <!-- Tiny snoozing arm tucked near blanket edge -->
+                          <path d="M48 33.2 C 46 31.2, 43.8 32, 43.8 33.8" fill="#efe4d4" stroke="#5c4335" stroke-width="1" stroke-linecap="round" />
+
+                          <!-- Tiny hand-drawn "z" "z" floating upward -->
+                          <g fill="none" stroke="#6b5244" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" opacity="0.9">
+                            <path d="M51 22 L 55 21.5 L 51.5 25 L 55.5 24.5" />
+                            <path d="M59 15.5 L 64.5 14.8 L 59.8 19.6 L 65.2 18.9" />
+                          </g>
+
+                          <!-- Handwritten playful caption -->
+                          <text x="56" y="56.5"
+                            text-anchor="middle"
+                            fill="#2b221e"
+                            font-family="Georgia, 'Libre Baskerville', serif"
+                            font-style="italic"
+                            font-weight="700"
+                            font-size="7.2"
+                            letter-spacing="0.15"
+                            textLength="88"
+                            lengthAdjust="spacingAndGlyphs">
+                            BUSY DOING NOTHING
+                          </text>
+                        </svg>
+                      </div>
+
+                      <div class="sb-hero-info">
+                        <p class="sb-hello" id="sb-hello">Hello, I am</p>
+                        <h3 class="sb-name" id="sb-name">
+                          <span>Ankit Kumar</span>
+                          <span>Singh</span>
+                        </h3>
+                        <p class="sb-role" id="sb-role">Software Engineer · Android &amp; Systems</p>
+                        <ul class="sb-stats" id="sb-stats" aria-label="Profile details"></ul>
+                      </div>
+                    </div>
+
+                    <!-- 2. Middle Row: About Me (Left) + Interests & Hobbies (Right) -->
+                    <div class="sb-middle-row">
+                      <div class="sb-section">
+                        <h4>About Me</h4>
+                        <p class="sb-bio" id="sb-bio"></p>
+                      </div>
+
+                      <div class="sb-section">
+                        <h4>Interests &amp; Hobbies</h4>
+                        <ul class="sb-list" id="sb-interests"></ul>
+                      </div>
+                    </div>
+
+                    <!-- 3. Quote Section: Full Width Notebook Card -->
+                    <div class="sb-quote-wrap">
+                      <!-- Realistic inline-SVG metallic silver paperclip -->
+                      <svg class="sb-paperclip" viewBox="0 0 36 72" fill="none" aria-hidden="true">
+                        <defs>
+                          <linearGradient id="clipMetal" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#f2f4f7" />
+                            <stop offset="40%" stop-color="#9aa3ad" />
+                            <stop offset="72%" stop-color="#e1e6ec" />
+                            <stop offset="100%" stop-color="#69717a" />
+                          </linearGradient>
+                        </defs>
+                        <path d="M12 18V54C12 60.6274 17.3726 66 24 66C30.6274 66 32 60.6274 32 54V15C32 8.37258 26.6274 3 20 3C13.3726 3 8 8.37258 8 15V48C8 52.4183 11.5817 56 16 56C20.4183 56 24 52.4183 24 48V18"
+                          stroke="url(#clipMetal)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+
+                      <div class="sb-quote-card">
+                        <blockquote id="sb-quote"></blockquote>
+                      </div>
+                    </div>
+
+                    <!-- 4. Placeholder Section (replaces Favourite Colour) -->
+                    <section class="sb-extra-card" aria-labelledby="sb-extra-heading">
+                      <div class="sb-extra-head">
+                        <h4 id="sb-extra-heading">A LITTLE MORE</h4>
+                      </div>
+                      <p class="sb-extra-placeholder" id="sb-extra-text">
+                        [Reserved space — swap in another personal detail, snapshot, or note here via config.js.]
+                      </p>
+                    </section>
+
+                    <!-- 5. Pets Section: Interactive Polaroid Photo Stack -->
+                    <div class="sb-bottom-row" data-phone-ignore-tap="true">
+                      <div class="sb-pet-meta">
+                        <div class="sb-pet-title-row">
+                          <span class="sb-pet-label" id="sb-pet-label">My Pets</span>
+                          <svg class="sb-pet-arrow" viewBox="0 0 64 36" fill="none" aria-hidden="true">
+                            <path d="M4 14 C 18 28, 38 28, 56 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="2 2.5" />
+                            <path d="M47 13 L 57 14 L 53 23" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                          </svg>
+                        </div>
+                        <p class="sb-pet-caption" id="sb-pet-caption" aria-live="polite"></p>
+                        <button type="button" class="sb-pet-next-btn" id="sb-pet-next" aria-label="Show next pet photo">
+                          <span>Next photo</span>
+                          <span aria-hidden="true">→</span>
+                        </button>
+                      </div>
+
+                      <div class="sb-pet-stack-wrap">
+                        <div class="sb-pet-stack" id="sb-pet-stack" role="region" aria-roledescription="carousel" aria-label="Pet photo stack"></div>
+                      </div>
+                    </div>
+
+                    <a class="sb-footer-link" href="#about" data-scroll-target="about">
+                      <span>Read full About page</span>
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Minimal Hardware Hinge Controls beneath Foldable -->
+          <div class="fold-controls">
+            <button type="button" class="fold-toggle-btn" id="fold-toggle" aria-pressed="true">
+              <i data-lucide="smartphone" aria-hidden="true"></i>
+              <span id="fold-toggle-label">Unfold device</span>
+            </button>
+            <div class="cover-view-switch" id="cover-view-switch" role="group" aria-label="Folded cover view">
+              <button type="button" class="is-active" data-cover-mode="app" aria-pressed="true">App</button>
+              <button type="button" data-cover-mode="about" aria-pressed="false">About</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-shell page-bottomline">
+        <div class="bottomline-left">
+          <span>PORTFOLIO — <span class="current-year"></span></span>
+          <span class="bottomline-sep" aria-hidden="true">·</span>
+          <span data-site-location>BENGALURU · INDIA</span>
+        </div>
+        <div class="bottomline-center" aria-hidden="true">
+          <span class="bottom-route-line"></span>
+          <span data-section-label="home" data-section-format="upper">INTRO</span>
+          <span class="bottom-route-line"></span>
+        </div>
+        <button class="scroll-cue" type="button" data-scroll-target="about" aria-label="Scroll to About section">
+          <span>SCROLL TO EXPLORE</span>
+          <span class="scroll-cue-arrow" aria-hidden="true">↓</span>
+        </button>
+      </div>
+    </section>

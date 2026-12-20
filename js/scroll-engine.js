@@ -232,13 +232,31 @@ export function initScrollEngine({ onActiveSectionChange } = {}) {
   // Mark Hero visible immediately for zero blank flash
   sections[0]?.classList.add('is-entered', 'is-current');
 
-  // Wheel handler for crisp one-page-at-a-time silky glide
+  // Let nested scrollable regions consume wheel input before page snapping.
+  const canScrollWithinTarget = (target, deltaY) => {
+    let node = target instanceof Element ? target : target?.parentElement;
+    while (node && node !== body && node !== root) {
+      const style = getComputedStyle(node);
+      const canOverflow = /(auto|scroll|overlay)/.test(style.overflowY)
+        && node.scrollHeight > node.clientHeight + 1;
+      if (canOverflow) {
+        const atTop = node.scrollTop <= 0;
+        const atBottom = node.scrollTop + node.clientHeight >= node.scrollHeight - 1;
+        if ((deltaY < 0 && !atTop) || (deltaY > 0 && !atBottom)) return true;
+      }
+      node = node.parentElement;
+    }
+    return false;
+  };
+
+  // Wheel handler for crisp one-page-at-a-time silky glide.
+  // Native nested scrolling takes priority; page snapping resumes at its edges.
   window.addEventListener('wheel', event => {
     if (!pagedMode || event.ctrlKey || event.metaKey) return;
     if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
 
     const absDelta = Math.abs(event.deltaY);
-    if (absDelta < 2) return;
+    if (absDelta < 2 || canScrollWithinTarget(event.target, event.deltaY)) return;
 
     event.preventDefault();
 
