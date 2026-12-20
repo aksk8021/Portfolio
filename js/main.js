@@ -4,11 +4,13 @@ import { initScrollEngine } from './scroll-engine.js';
 import { initRunwayScroll } from './runway-scroll.js';
 import { initContactForm } from './contact.js';
 import { initPhoneShowcase } from './phone-showcase.js';
+import { initExperienceTabs } from './experience-tabs.js';
 import { initDynamicHeadline } from './dynamic-headline.js';
-import { SITE_PROFILE, PORTFOLIO_CONFIG } from './config.js';
+import { SITE_PROFILE, SITE_SECTIONS, PORTFOLIO_CONFIG } from './config.js';
 
-// Expose global reference for easy inspection or external snippets
+// Expose global references for easy inspection or external snippets
 window.SITE_PROFILE = SITE_PROFILE;
+window.SITE_SECTIONS = SITE_SECTIONS;
 
 function isPlaceholder(value, placeholder) {
   return !value || value.trim() === placeholder;
@@ -80,6 +82,42 @@ function initSiteProfile() {
   });
 }
 
+function initSiteSections() {
+  document.querySelectorAll('[data-section-label]').forEach(el => {
+    const info = SITE_SECTIONS[el.dataset.sectionLabel];
+    if (!info) return;
+    const prefix = el.dataset.sectionPrefix || '';
+    const suffix = el.dataset.sectionSuffix || '';
+    const format = el.dataset.sectionFormat;
+    let text = info.label;
+    if (format === 'upper') text = text.toUpperCase();
+    else if (format === 'lower') text = text.toLowerCase();
+    el.textContent = `${prefix}${text}${suffix}`;
+  });
+
+  document.querySelectorAll('[data-section-code-label]').forEach(el => {
+    const info = SITE_SECTIONS[el.dataset.sectionCodeLabel];
+    if (info) el.textContent = `${info.num} / ${info.label.toUpperCase()}`;
+  });
+
+  Object.entries(SITE_SECTIONS).forEach(([id, info]) => {
+    const section = document.getElementById(id);
+    if (section) section.dataset.pageLabel = info.label;
+  });
+
+  document.querySelectorAll('.scroll-cue[data-scroll-target]').forEach(btn => {
+    const info = SITE_SECTIONS[btn.dataset.scrollTarget];
+    if (info) btn.setAttribute('aria-label', `Scroll to ${info.label} section`);
+  });
+
+  document.querySelectorAll('.runway-dot[data-scroll-target]').forEach(dot => {
+    const info = SITE_SECTIONS[dot.dataset.scrollTarget];
+    if (!info) return;
+    dot.dataset.tooltip = info.label;
+    dot.setAttribute('aria-label', `Jump to ${info.label}`);
+  });
+}
+
 function initExternalAssets() {
   const resumeUrl = PORTFOLIO_CONFIG.resumeUrl;
   document.querySelectorAll('[data-resume-link]').forEach(link => {
@@ -96,7 +134,7 @@ function initExternalAssets() {
     link.classList.remove('is-unconfigured');
   });
 
-  const imageUrl = googleDriveImageUrl(PORTFOLIO_CONFIG.profileImageUrl);
+  const imageUrl = googleDriveImageUrl(SITE_PROFILE.profileImageUrl);
   document.querySelectorAll('[data-profile-image]').forEach(image => {
     if (imageUrl && image.getAttribute('src') !== imageUrl) {
       image.src = imageUrl;
@@ -178,6 +216,7 @@ function initIcons() {
 
 function init() {
   initSiteProfile();
+  initSiteSections();
   initIcons();
   initTheme();
   initContactForm();
@@ -186,6 +225,7 @@ function init() {
   initPointerSpotlight();
   initPortraitTilt();
   initPhoneShowcase();
+  initExperienceTabs();
   initDynamicHeadline();
 
   const navRef = { current: null };

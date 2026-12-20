@@ -1,18 +1,124 @@
-import { PORTFOLIO_CONFIG } from './config.js';
+import { SITE_PROFILE, PORTFOLIO_CONFIG } from './config.js';
+
+function initCopyEmail() {
+  const btn = document.querySelector('#copy-email-btn');
+  if (!btn) return;
+  const email = SITE_PROFILE.email;
+  let resetTimer = 0;
+
+  const fallbackCopy = text => {
+    try {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      temp.setAttribute('readonly', '');
+      temp.style.position = 'fixed';
+      temp.style.left = '-9999px';
+      document.body.appendChild(temp);
+      temp.select();
+      const ok = document.execCommand('copy');
+      temp.remove();
+      return ok;
+    } catch (_) {
+      return false;
+    }
+  };
+
+  btn.addEventListener('click', async () => {
+    let copied = false;
+    if (navigator.clipboard?.writeText) {
+      try {
+        await Promise.race([
+          navigator.clipboard.writeText(email).then(() => { copied = true; }),
+          new Promise((_, reject) => window.setTimeout(() => reject(new Error('timeout')), 350))
+        ]);
+      } catch (_) {
+        copied = fallbackCopy(email);
+      }
+    } else {
+      copied = fallbackCopy(email);
+    }
+
+    btn.classList.toggle('is-copied', copied);
+    btn.innerHTML = copied
+      ? '<i data-lucide="check" aria-hidden="true"></i><span>Copied</span>'
+      : '<i data-lucide="copy" aria-hidden="true"></i><span>Failed</span>';
+    btn.setAttribute('aria-label', copied ? 'Email address copied' : 'Could not copy email address');
+    window.lucide?.createIcons();
+
+    window.clearTimeout(resetTimer);
+    resetTimer = window.setTimeout(() => {
+      btn.classList.remove('is-copied');
+      btn.innerHTML = '<i data-lucide="copy" aria-hidden="true"></i><span>Copy</span>';
+      btn.setAttribute('aria-label', 'Copy email address');
+      window.lucide?.createIcons();
+    }, 2000);
+  });
+}
+
+function initTopicChips(form) {
+  const subjectInput = form.querySelector('#contact-subject');
+  const chips = Array.from(form.querySelectorAll('.contact-topic-chip'));
+  if (!subjectInput || !chips.length) return;
+
+  chips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      const topic = chip.dataset.topic || '';
+      const wasActive = chip.classList.contains('is-active');
+      chips.forEach(c => c.classList.remove('is-active'));
+      if (wasActive) {
+        if (subjectInput.value === topic) subjectInput.value = '';
+      } else {
+        chip.classList.add('is-active');
+        subjectInput.value = topic;
+        subjectInput.focus();
+      }
+    });
+  });
+
+  subjectInput.addEventListener('input', () => {
+    const val = subjectInput.value.trim();
+    chips.forEach(c => c.classList.toggle('is-active', c.dataset.topic === val));
+  });
+}
+
+function initMessageCounter(form) {
+  const textarea = form.querySelector('#contact-message');
+  const counter = form.querySelector('#contact-char-count');
+  if (!textarea || !counter) return;
+
+  const update = () => {
+    const len = textarea.value.length;
+    counter.textContent = `${len} ${len === 1 ? 'char' : 'chars'}`;
+    counter.classList.toggle('is-ready', len >= 10);
+  };
+  textarea.addEventListener('input', update);
+  update();
+}
 
 export function initContactForm() {
+  initCopyEmail();
+
   const form = document.querySelector('#contact-form');
   const status = document.querySelector('#form-status');
   if (!form || !status) return;
 
+  initTopicChips(form);
+  initMessageCounter(form);
+
+  const setStatus = (text, kind = '') => {
+    status.textContent = text;
+    status.classList.toggle('is-success', kind === 'success');
+    status.classList.toggle('is-error', kind === 'error');
+  };
+
   form.addEventListener('submit', async event => {
     event.preventDefault();
-    status.textContent = '';
+    setStatus('');
 
     if (!form.reportValidity()) return;
     const endpoint = PORTFOLIO_CONFIG.formspreeEndpoint;
     if (!endpoint || endpoint === 'FORMSPREE_ENDPOINT') {
-      status.textContent = 'Contact form setup is incomplete. Please use the email link instead.';
+      setStatus('Contact form setup is incomplete. Please use the email link instead.', 'error');
       return;
     }
 
@@ -29,9 +135,11 @@ export function initContactForm() {
       });
       if (!response.ok) throw new Error('Form submission failed');
       form.reset();
-      status.textContent = 'Thanks — your message has been sent.';
+      form.querySelectorAll('.contact-topic-chip').forEach(c => c.classList.remove('is-active'));
+      form.querySelector('#contact-message')?.dispatchEvent(new Event('input'));
+      setStatus('Thanks — your message has been sent.', 'success');
     } catch (_) {
-      status.textContent = 'Sorry, your message could not be sent. Please email me directly.';
+      setStatus('Sorry, your message could not be sent. Please email me directly.', 'error');
     } finally {
       submit.disabled = false;
       submit.innerHTML = original;

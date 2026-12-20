@@ -1,11 +1,4 @@
-const PAGE_LABELS = {
-  home: { code: '00 / 05', label: 'INTRO', idx: 0 },
-  about: { code: '01 / 05', label: 'ABOUT', idx: 1 },
-  experience: { code: '02 / 05', label: 'EXPERIENCE', idx: 2 },
-  skills: { code: '03 / 05', label: 'TECHNICAL SKILLS', idx: 3 },
-  work: { code: '04 / 05', label: 'PROJECTS', idx: 4 },
-  contact: { code: '05 / 05', label: 'CONTACT', idx: 5 }
-};
+import { SITE_SECTIONS } from './config.js';
 
 export function initNavigation(scrollEngine) {
   const toggle = document.querySelector('#menu-toggle');
@@ -37,11 +30,9 @@ export function initNavigation(scrollEngine) {
   };
 
   const updateTelemetry = sectionId => {
-    const info = PAGE_LABELS[sectionId] || PAGE_LABELS.home;
-    const navLink = navLinks.find(link => link.dataset.navLink === sectionId);
-    const navText = navLink?.querySelector('span:last-child')?.textContent?.trim();
+    const info = SITE_SECTIONS[sectionId] || SITE_SECTIONS.home;
     if (pageCode) pageCode.textContent = info.code;
-    if (pageLabel) pageLabel.textContent = navText ? navText.toUpperCase() : info.label;
+    if (pageLabel) pageLabel.textContent = info.label.toUpperCase();
     pageTicks.forEach((tick, i) => tick.classList.toggle('is-active', i <= info.idx));
   };
 
