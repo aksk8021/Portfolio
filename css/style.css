@@ -2444,9 +2444,35 @@ h1 {
 /* Dynamic Role Selector Tabs: 2 columns for 2 roles, 3 for 3, etc. */
 .exp-tablist {
   display: grid;
-  grid-template-columns: repeat(var(--exp-count, 2), minmax(0, 1fr));
+  grid-template-columns: repeat(var(--exp-visible-count, 2), minmax(0, 1fr));
   gap: clamp(10px, 1.3vw, 16px);
   margin-bottom: clamp(12px, 1.8vh, 18px);
+}
+
+.exp-tablist.is-scrollable {
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 2px 10px;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--accent) 58%, transparent) transparent;
+}
+
+.exp-tablist.is-scrollable .exp-tab {
+  flex: 0 0 calc((100% - clamp(10px, 1.3vw, 16px)) / 2);
+  min-width: 250px;
+  scroll-snap-align: start;
+}
+
+.exp-tablist.is-scrollable::-webkit-scrollbar {
+  height: 4px;
+}
+
+.exp-tablist.is-scrollable::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--accent) 58%, transparent);
+  border-radius: 99px;
 }
 
 .exp-tab {
@@ -2644,15 +2670,32 @@ h1 {
 
 .contribution-grid {
   display: grid;
-  grid-template-columns: repeat(var(--contrib-count, 4), minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(270px, 1fr);
+  grid-template-rows: minmax(0, 1fr);
   gap: 14px;
   margin-top: clamp(14px, 2.2vh, 24px);
-  padding-top: clamp(14px, 2vh, 22px);
+  padding: clamp(14px, 2vh, 22px) 2px 10px;
   border-top: 1px solid var(--border);
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--accent) 58%, transparent) transparent;
 }
 
-.contribution-grid[style*="--contrib-count: 5"] {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+.contribution-grid::-webkit-scrollbar {
+  height: 4px;
+}
+
+.contribution-grid::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--accent) 58%, transparent);
+  border-radius: 99px;
+}
+
+.contribution-grid::-webkit-scrollbar-track {
+  background: transparent;
 }
 
 .contribution-item .fact-label {
@@ -2662,6 +2705,8 @@ h1 {
 
 .contribution-item,
 .exp-overview-item {
+  min-width: 0;
+  scroll-snap-align: start;
   padding: 14px 15px;
   border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
   border-radius: 12px;
