@@ -34,9 +34,10 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/themes.css">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/scrapbook.css">
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/responsive.css">
   <script src="https://unpkg.com/lucide@latest" defer></script>
@@ -414,61 +415,181 @@
                 <span class="hinge-cap hinge-cap-bottom"></span>
               </div>
 
-              <!-- RIGHT INNER DISPLAY: Uncropped 2:3 Portrait <-> Quick About Card -->
-              <div class="fold-pane fold-right-pane" id="phone-right-pane" data-right-mode="photo"
-                aria-label="Portrait and quick about panel. Click to toggle.">
+              <!-- RIGHT INNER DISPLAY: Vintage Scrapbook Personal Profile -->
+              <div class="fold-pane fold-right-pane" id="phone-right-pane" data-right-mode="about"
+                aria-label="Personal scrapbook about panel">
                 <div class="right-pane-topbar" data-phone-ignore-tap="true">
                   <span class="phone-clock right-clock" id="phone-clock-right">09:41</span>
-                  <div class="right-mode-switch" id="right-view-toggle" role="group" aria-label="Right screen view">
-                    <button type="button" class="is-active" data-right-mode="photo" aria-pressed="true">Photo</button>
-                    <button type="button" data-right-mode="about" aria-pressed="false">About</button>
-                  </div>
+                  <span class="right-pane-label">ABOUT · SCRAPBOOK</span>
                 </div>
 
-                <!-- Photo View (2:3 Uncropped Head) -->
-                <div class="right-photo-view portrait-frame">
-                  <img
-                    src="https://drive.google.com/thumbnail?id=1RdnOYBwH5lDOGrK8SZnRtl6lNiXx4rOv&sz=w1200"
-                    data-profile-image
-                    data-site-alt
-                    alt="Portrait of Ankit Kumar Singh"
-                    width="853"
-                    height="1280"
-                    referrerpolicy="no-referrer"
-                    decoding="async"
-                    fetchpriority="high"
-                  >
-                  <div class="portrait-sheen" aria-hidden="true"></div>
-                </div>
+                <!-- Vintage Scrapbook Personal Profile (single-pane vertically scrollable) -->
+                <div class="right-about-view sb-desk" id="scrapbook-view" data-phone-ignore-tap="true" aria-label="Vintage scrapbook personal profile">
+                  <article class="sb-card" id="scrapbook-profile">
+                    <!-- Decorative torn kraft & newspaper scraps -->
+                    <span class="sb-scrap sb-scrap-kraft-tl" aria-hidden="true"></span>
+                    <span class="sb-scrap sb-scrap-news-tl" aria-hidden="true"></span>
+                    <span class="sb-scrap sb-scrap-kraft-br" aria-hidden="true"></span>
+                    <span class="sb-scrap sb-scrap-news-bl" aria-hidden="true"></span>
 
-                <!-- Quick About View (tap or toggle right panel to read / expand later) -->
-                <div class="right-about-view">
-                  <div class="ps-head">
-                    <span class="mono-label">ABOUT ME · PROFILE</span>
-                    <span class="mono-meta accent-meta">01</span>
-                  </div>
-                  <p class="right-about-lead">
-                    Curious by nature, adaptable by experience, and driven by the desire to build things that make a difference.
-                  </p>
+                    <!-- 1. Top Row: Portrait (Left) + Identity & Details (Right) -->
+                    <div class="sb-hero-row">
+                      <div class="sb-photo-wrap">
+                        <span class="sb-photo-backing" aria-hidden="true"></span>
+                        <div class="sb-photo-frame">
+                          <img
+                            src="https://drive.google.com/thumbnail?id=1RdnOYBwH5lDOGrK8SZnRtl6lNiXx4rOv&sz=w1200"
+                            data-profile-image
+                            data-site-alt
+                            alt="Portrait of Ankit Kumar Singh"
+                            width="853"
+                            height="1280"
+                            referrerpolicy="no-referrer"
+                            decoding="async"
+                          >
+                        </div>
+                        <!-- Vintage hand-drawn sleeping sticker ("BUSY DOING NOTHING") -->
+                        <svg class="sb-sticker-flower" viewBox="0 0 112 72" role="img" aria-label="Busy doing nothing sticker">
+                          <!-- Slightly imperfect cream sticker backing -->
+                          <path d="M5 9 C 24 3, 86 2, 106 7 C 110 21, 110 51, 105 64 C 84 69, 26 70, 6 65 C 2 50, 2 22, 5 9 Z"
+                            fill="#f5efe4" stroke="#6b5244" stroke-width="1.6" stroke-linejoin="round" />
+                          <!-- Faint inner stamped border -->
+                          <path d="M9 12 C 28 7, 84 7, 102 11 C 105 23, 105 49, 101 61 C 82 65, 28 65, 10 61 C 7 49, 7 24, 9 12 Z"
+                            fill="none" stroke="#b89c78" stroke-width="0.9" stroke-dasharray="3 2.5" opacity="0.85" />
 
-                  <p class="right-about-body">
-                    Growing up in Army cantonments across India taught me to adapt, connect with diverse people, and embrace new challenges. Sports shaped my discipline and resilience, while my roots in Varanasi keep me grounded. Outside engineering, I enjoy poetry, storytelling, and creative expression.
-                  </p>
+                          <!-- Tiny hand-drawn wooden bed -->
+                          <g fill="none" stroke="#5c4335" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <!-- Headboard & footboard -->
+                            <path d="M21 18 L 21.5 46" />
+                            <path d="M21 20 C 24 19, 26 20, 26.5 23 L 26.5 38" />
+                            <path d="M90.5 30 L 90 46" />
+                            <!-- Frame rail & legs -->
+                            <path d="M21 41 C 44 40, 68 41.5, 90.5 40.5" />
+                            <path d="M21 45 L 21.5 47" />
+                            <path d="M89.8 45 L 89.8 47" />
+                          </g>
 
-                  <p class="right-about-body">
-                    Years of competitive sports and my journey through multiple life changing SSB interviews have taught me to stay persistent, learn from setbacks, and remain composed under pressure. I believe growth comes from showing up, staying curious, and continuously challenging myself.
-                  </p>
+                          <!-- Mattress base -->
+                          <path d="M22.5 35 C 45 34, 68 35, 89 34.5 L 89 40.5 C 67 41.2, 44 40.5, 22.5 40.5 Z"
+                            fill="#ebe3d5" stroke="#6b5244" stroke-width="1.2" stroke-linejoin="round" />
 
-                  <div class="right-about-chips">
-                    <span>Adaptability</span>
-                    <span>Sports</span>
-                    <span>Storytelling</span>
-                    <span>Curiosity</span>
-                  </div>
-                  <a class="ps-action-link" href="#about" data-scroll-target="about">
-                    <span>Open full About page</span>
-                    <span aria-hidden="true">↗</span>
-                  </a>
+                          <!-- Plump pillow -->
+                          <path d="M25.5 29.5 C 31 27, 40 27.5, 42 31.5 C 42.5 34, 39 36, 33 35.8 C 27 35.6, 24.5 33, 25.5 29.5 Z"
+                            fill="#fdfaf4" stroke="#6b5244" stroke-width="1.2" stroke-linejoin="round" />
+
+                          <!-- Peaceful sleeping head (side profile / relaxed closed eye) -->
+                          <path d="M37 25.5 C 41.5 24, 46 27, 45.2 31.2 C 44.5 34.2, 40.5 35.2, 37.5 33.8 C 35 32.5, 34.5 27.2, 37 25.5 Z"
+                            fill="#efe4d4" stroke="#5c4335" stroke-width="1.2" />
+                          <!-- Messy little hair tuft -->
+                          <path d="M35.5 29.5 C 35 26, 38.2 24.2, 41.8 25.2 C 40.8 26.8, 38 27, 36.8 29.2"
+                            fill="#5c4335" stroke="#5c4335" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" />
+                          <!-- Closed serene eye & soft smile -->
+                          <path d="M40.5 29.6 C 41.8 30.6, 43.2 30.5, 44.1 29.5" fill="none" stroke="#2b221e" stroke-width="1.05" stroke-linecap="round" />
+
+                          <!-- Cozy blanket / duvet pulled up over the body -->
+                          <path d="M43 32.5 C 51 28.5, 65 27.5, 76 29.5 C 83 30.8, 87 32.5, 88 35.5 C 76 36.2, 57 36, 43.5 35.6 C 42.5 35, 42.2 33.5, 43 32.5 Z"
+                            fill="#cbb9a3" stroke="#5c4335" stroke-width="1.3" stroke-linejoin="round" />
+                          <!-- Imperfect blanket fold creases -->
+                          <path d="M47 32.8 C 52 34, 55 32.5, 60 33.6" fill="none" stroke="#6b5244" stroke-width="0.9" stroke-linecap="round" />
+                          <path d="M68 30.5 C 71 32.8, 72.5 34.2, 74.5 35.2" fill="none" stroke="#6b5244" stroke-width="0.9" stroke-linecap="round" />
+                          <!-- Tiny snoozing arm tucked near blanket edge -->
+                          <path d="M48 33.2 C 46 31.2, 43.8 32, 43.8 33.8" fill="#efe4d4" stroke="#5c4335" stroke-width="1" stroke-linecap="round" />
+
+                          <!-- Tiny hand-drawn "z" "z" floating upward -->
+                          <g fill="none" stroke="#6b5244" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" opacity="0.9">
+                            <path d="M51 22 L 55 21.5 L 51.5 25 L 55.5 24.5" />
+                            <path d="M59 15.5 L 64.5 14.8 L 59.8 19.6 L 65.2 18.9" />
+                          </g>
+
+                          <!-- Handwritten playful caption -->
+                          <text x="56" y="57.5" text-anchor="middle" fill="#2b221e"
+                            font-family="Georgia, 'Libre Baskerville', serif" font-style="italic" font-weight="700"
+                            font-size="9.4" letter-spacing="0.1" textLength="90" lengthAdjust="spacingAndGlyphs">BUSY DOING NOTHING</text>
+                        </svg>
+                      </div>
+
+                      <div class="sb-hero-info">
+                        <p class="sb-hello" id="sb-hello">Hello, I am</p>
+                        <h3 class="sb-name" id="sb-name">
+                          <span>Ankit Kumar</span>
+                          <span>Singh</span>
+                        </h3>
+                        <p class="sb-role" id="sb-role">Software Engineer · Android &amp; Systems</p>
+                        <ul class="sb-stats" id="sb-stats" aria-label="Profile details"></ul>
+                      </div>
+                    </div>
+
+                    <!-- 2. Middle Row: About Me (Left) + Interests & Hobbies (Right) -->
+                    <div class="sb-middle-row">
+                      <div class="sb-section">
+                        <h4>About Me</h4>
+                        <p class="sb-bio" id="sb-bio"></p>
+                      </div>
+
+                      <div class="sb-section">
+                        <h4>Interests &amp; Hobbies</h4>
+                        <ul class="sb-list" id="sb-interests"></ul>
+                      </div>
+                    </div>
+
+                    <!-- 3. Quote Section: Full Width Notebook Card -->
+                    <div class="sb-quote-wrap">
+                      <!-- Realistic inline-SVG metallic silver paperclip -->
+                      <svg class="sb-paperclip" viewBox="0 0 36 72" fill="none" aria-hidden="true">
+                        <defs>
+                          <linearGradient id="clipMetal" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#f2f4f7" />
+                            <stop offset="40%" stop-color="#9aa3ad" />
+                            <stop offset="72%" stop-color="#e1e6ec" />
+                            <stop offset="100%" stop-color="#69717a" />
+                          </linearGradient>
+                        </defs>
+                        <path d="M12 18V54C12 60.6274 17.3726 66 24 66C30.6274 66 32 60.6274 32 54V15C32 8.37258 26.6274 3 20 3C13.3726 3 8 8.37258 8 15V48C8 52.4183 11.5817 56 16 56C20.4183 56 24 52.4183 24 48V18"
+                          stroke="url(#clipMetal)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+
+                      <div class="sb-quote-card">
+                        <blockquote id="sb-quote"></blockquote>
+                      </div>
+                    </div>
+
+                    <!-- 4. Placeholder Section (replaces Favourite Colour) -->
+                    <section class="sb-extra-card" aria-labelledby="sb-extra-heading">
+                      <div class="sb-extra-head">
+                        <h4 id="sb-extra-heading">A LITTLE MORE</h4>
+                      </div>
+                      <p class="sb-extra-placeholder" id="sb-extra-text">
+                        [Reserved space — swap in another personal detail, snapshot, or note here via config.js.]
+                      </p>
+                    </section>
+
+                    <!-- 5. Pets Section: Interactive Polaroid Photo Stack -->
+                    <div class="sb-bottom-row" data-phone-ignore-tap="true">
+                      <div class="sb-pet-meta">
+                        <div class="sb-pet-title-row">
+                          <span class="sb-pet-label" id="sb-pet-label">My Pets</span>
+                          <svg class="sb-pet-arrow" viewBox="0 0 64 36" fill="none" aria-hidden="true">
+                            <path d="M4 14 C 18 28, 38 28, 56 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="2 2.5" />
+                            <path d="M47 13 L 57 14 L 53 23" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                          </svg>
+                        </div>
+                        <p class="sb-pet-caption" id="sb-pet-caption" aria-live="polite"></p>
+                        <button type="button" class="sb-pet-next-btn" id="sb-pet-next" aria-label="Show next pet photo">
+                          <span>Next photo</span>
+                          <span aria-hidden="true">→</span>
+                        </button>
+                      </div>
+
+                      <div class="sb-pet-stack-wrap">
+                        <div class="sb-pet-stack" id="sb-pet-stack" role="region" aria-roledescription="carousel" aria-label="Pet photo stack"></div>
+                      </div>
+                    </div>
+
+                    <a class="sb-footer-link" href="#about" data-scroll-target="about">
+                      <span>Read full About page</span>
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  </article>
                 </div>
               </div>
             </div>
@@ -482,7 +603,7 @@
             </button>
             <div class="cover-view-switch" id="cover-view-switch" role="group" aria-label="Folded cover view">
               <button type="button" class="is-active" data-cover-mode="app" aria-pressed="true">App</button>
-              <button type="button" data-cover-mode="photo" aria-pressed="false">Photo</button>
+              <button type="button" data-cover-mode="about" aria-pressed="false">About</button>
             </div>
           </div>
         </div>
@@ -507,28 +628,46 @@
     </section>
 
     <!-- PAGE 01: ABOUT -->
-    <section class="page-section section-muted" id="about" data-page-index="1" data-page-label="About" aria-labelledby="about-title">
+    <section class="page-section section-muted about-section" id="about" data-page-index="1" data-page-label="About" aria-labelledby="about-title">
+      <!-- Subtle orbital arcs mirroring the landing page visual language -->
+      <svg class="hero-arcs about-arcs" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="aboutArcGradA" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="currentColor" stop-opacity="0" />
+            <stop offset="50%" stop-color="currentColor" stop-opacity="0.32" />
+            <stop offset="100%" stop-color="currentColor" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <path class="arc-line arc-dashed" d="M -60 660 C 300 480, 620 220, 1020 300 S 1440 160, 1660 280" stroke="url(#aboutArcGradA)" />
+        <circle class="arc-ring about-arc-ring" cx="320" cy="480" r="240" stroke="currentColor" />
+        <circle class="arc-ring arc-ring-outer about-arc-ring" cx="320" cy="480" r="350" stroke="currentColor" />
+        <circle class="arc-node about-arc-node" cx="0" cy="0" r="3.5" fill="currentColor" />
+      </svg>
+
       <div class="section-watermark" aria-hidden="true">01</div>
       <div class="section-shell page-content about-layout">
         <div class="section-heading">
-          <p class="eyebrow" data-stagger="1">
+          <p class="eyebrow eyebrow-pill" data-stagger="1">
             <span class="eyebrow-dot" aria-hidden="true"></span>
-            01 / THE PERSON BEHIND THE CODE
+            <span>01</span>
+            <span class="eyebrow-slash" aria-hidden="true">/</span>
+            <span>THE PERSON BEHIND THE CODE</span>
           </p>
           <h2 id="about-title" data-stagger="2">
             <span class="headline-line">A little about</span>
-            <span class="headline-line accent-line">how I work.</span>
+            <span class="headline-line accent-line headline-gradient">how I work.</span>
           </h2>
-          <div class="about-accent-note" data-stagger="4">
+          <div class="about-accent-note spotlight-card" data-stagger="4">
+            <span class="about-accent-rail" aria-hidden="true"><i></i></span>
             <span class="fact-label">MINDSET</span>
-            <p>Calm under ambiguity, methodical in debugging, curious about how every layer fits together.</p>
+            <p>Curious under ambiguity, structured in how I untangle problems, and attentive to how every layer shapes the experience.</p>
           </div>
         </div>
 
         <div class="about-copy">
-          <p class="lead" data-stagger="2">I enjoy solving problems where software, systems and real-world user experiences meet.</p>
-          <p data-stagger="3">Growing up in Army cantonments across different parts of India taught me to adapt quickly, work with different people and stay curious in unfamiliar environments. My roots in Varanasi keep me grounded.</p>
-          <p data-stagger="4">Outside engineering, sports, writing and storytelling have shaped the way I approach teamwork, discipline and creative problem-solving.</p>
+          <p class="lead" data-stagger="2">I enjoy solving problems where software, systems, and real-world experiences intersect — staying curious about how every layer works together.</p>
+          <p data-stagger="3">Growing up in Army cantonments across India, from Tezpur to Hyderabad, meant starting over often and learning to feel at home in unfamiliar environments. It helped me connect easily with people from diverse backgrounds, while my roots in Varanasi keep me grounded.</p>
+          <p data-stagger="4">Sports shaped the rest of my edge — competing nationally in Taekwondo and Handball and playing football at the regional level taught me discipline, trust in a team, and steadiness when things get tough. My journey through multiple SSB interviews deepened that same persistence, self-awareness, and habit of learning from setbacks. Away from screens, I lean into poetry, storytelling, and bringing a bit of humour into everyday conversations.</p>
           <div class="about-facts" data-stagger="5">
             <div class="fact-card spotlight-card">
               <span class="fact-label">EDUCATION</span>
@@ -548,6 +687,11 @@
 
       <div class="section-shell page-bottomline">
         <span>01 / ABOUT</span>
+        <div class="bottomline-center" aria-hidden="true">
+          <span class="bottom-route-line"></span>
+          <span>BEYOND THE CODE</span>
+          <span class="bottom-route-line"></span>
+        </div>
         <button class="scroll-cue" type="button" data-scroll-target="experience" aria-label="Scroll to Experience section">
           <span>NEXT: EXPERIENCE</span>
           <span class="scroll-cue-arrow" aria-hidden="true">↓</span>

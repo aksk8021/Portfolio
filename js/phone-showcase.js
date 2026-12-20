@@ -1,4 +1,4 @@
-import { PHONE_ROLES, PHONE_EDUCATION } from './config.js';
+import { PHONE_ROLES, PHONE_EDUCATION, SCRAPBOOK_PROFILE, PET_PHOTOS } from './config.js';
 
 function renderRolesRecycler(listEl, countEl) {
   if (!listEl) return;
@@ -124,6 +124,178 @@ function initEducationTabs(rootEl) {
   selectTab(0);
 }
 
+function renderScrapbookProfile(rootEl) {
+  if (!rootEl || !SCRAPBOOK_PROFILE) return;
+  const p = SCRAPBOOK_PROFILE;
+
+  const helloEl = rootEl.querySelector('#sb-hello');
+  if (helloEl) helloEl.textContent = p.helloText;
+
+  const nameEl = rootEl.querySelector('#sb-name');
+  if (nameEl) {
+    nameEl.innerHTML = `<span>${escapeHtml(p.nameLine1)}</span><span>${escapeHtml(p.nameLine2)}</span>`;
+  }
+
+  const roleEl = rootEl.querySelector('#sb-role');
+  if (roleEl && p.roleLine) roleEl.textContent = p.roleLine;
+
+  const statsEl = rootEl.querySelector('#sb-stats');
+  if (statsEl && Array.isArray(p.stats)) {
+    statsEl.innerHTML = p.stats
+      .map(stat => `
+        <li>
+          <span class="sb-stat-label">${escapeHtml(stat.label)}</span>
+          <span class="sb-stat-val${stat.placeholder ? ' is-placeholder' : ''}">${escapeHtml(stat.value)}</span>
+        </li>
+      `)
+      .join('');
+  }
+
+  const bioEl = rootEl.querySelector('#sb-bio');
+  if (bioEl) {
+    bioEl.textContent = p.aboutText;
+    bioEl.classList.toggle('sb-placeholder', Boolean(p.aboutIsPlaceholder));
+  }
+
+  const interestsEl = rootEl.querySelector('#sb-interests');
+  if (interestsEl && Array.isArray(p.interests)) {
+    interestsEl.innerHTML = p.interests.map(item => `<li>${escapeHtml(item)}</li>`).join('');
+  }
+
+  const quoteHeadingEl = rootEl.querySelector('#sb-quote-heading');
+  if (quoteHeadingEl && p.quoteHeading) quoteHeadingEl.textContent = p.quoteHeading;
+
+  const quoteEl = rootEl.querySelector('#sb-quote');
+  if (quoteEl) {
+    quoteEl.textContent = p.quote;
+    quoteEl.classList.toggle('sb-placeholder', Boolean(p.quoteIsPlaceholder));
+  }
+
+  if (p.extraSection) {
+    const extraHeadingEl = rootEl.querySelector('#sb-extra-heading');
+    const extraTextEl = rootEl.querySelector('#sb-extra-text');
+    if (extraHeadingEl) extraHeadingEl.textContent = p.extraSection.heading;
+    if (extraTextEl) {
+      extraTextEl.textContent = p.extraSection.placeholderText;
+      extraTextEl.classList.toggle('sb-placeholder', Boolean(p.extraSection.isPlaceholder));
+    }
+  }
+
+  const petLabelEl = rootEl.querySelector('#sb-pet-label');
+  if (petLabelEl && p.petsHeading) petLabelEl.textContent = p.petsHeading;
+
+  initPetPhotoStack(rootEl);
+}
+
+function initPetPhotoStack(rootEl) {
+  const stackEl = rootEl.querySelector('#sb-pet-stack');
+  const nextBtn = rootEl.querySelector('#sb-pet-next');
+  const countEl = rootEl.querySelector('#sb-pet-count');
+  const captionEl = rootEl.querySelector('#sb-pet-caption');
+  const dotsEl = rootEl.querySelector('#sb-pet-dots');
+  if (!stackEl || stackEl.dataset.initialized === 'true') return;
+
+  const photos = Array.isArray(PET_PHOTOS) ? PET_PHOTOS.filter(Boolean) : [];
+  if (!photos.length) return;
+  stackEl.dataset.initialized = 'true';
+
+  const pawSvg = `
+    <svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">
+      <circle cx="15" cy="17" r="4" />
+      <circle cx="24" cy="12" r="4.2" />
+      <circle cx="33" cy="17" r="4" />
+      <circle cx="38" cy="26" r="3.6" />
+      <path d="M24 21c-6.8 0-12 5.4-12 10.6 0 4.4 3.4 7.4 7.8 7.4 1.8 0 3-.8 4.2-.8s2.4.8 4.2.8c4.4 0 7.8-3 7.8-7.4C36 26.4 30.8 21 24 21Z" />
+    </svg>
+  `;
+
+  stackEl.innerHTML = photos
+    .map((photo, idx) => {
+      const hasUrl = Boolean(photo.imageUrl && String(photo.imageUrl).trim());
+      const num = String(idx + 1).padStart(2, '0');
+      const mediaHtml = hasUrl
+        ? `<img src="${escapeHtml(photo.imageUrl)}" alt="${escapeHtml(photo.alt || photo.caption || `Pet photo ${idx + 1}`)}" referrerpolicy="no-referrer" decoding="async">`
+        : `<div class="sb-polaroid-placeholder">${pawSvg}<span>Photo ${num}<br>placeholder</span></div>`;
+      return `
+        <button type="button" class="sb-polaroid-card" data-pet-index="${idx}" data-stack-pos="${idx}"
+          aria-label="Pet photo ${idx + 1} of ${photos.length}. Activate to show next photo.">
+          <span class="sb-polaroid-media">${mediaHtml}</span>
+          <span class="sb-polaroid-foot">${num}</span>
+        </button>
+      `;
+    })
+    .join('');
+
+  if (dotsEl) {
+    dotsEl.innerHTML = photos
+      .map((_, i) => `<i class="${i === 0 ? 'is-active' : ''}"></i>`)
+      .join('');
+  }
+
+  const cards = Array.from(stackEl.querySelectorAll('.sb-polaroid-card'));
+  const dots = dotsEl ? Array.from(dotsEl.querySelectorAll('i')) : [];
+  let frontIdx = 0;
+  let animating = false;
+
+  const syncMeta = () => {
+    const current = photos[frontIdx];
+    const num = String(frontIdx + 1).padStart(2, '0');
+    const total = String(photos.length).padStart(2, '0');
+    if (countEl) countEl.textContent = `${num} / ${total}`;
+    if (captionEl) captionEl.textContent = current?.caption || '';
+    dots.forEach((dot, i) => dot.classList.toggle('is-active', i === frontIdx));
+  };
+
+  const applyPositions = () => {
+    cards.forEach((card, idx) => {
+      const pos = (idx - frontIdx + photos.length) % photos.length;
+      const depth = Math.min(pos, 3);
+      card.dataset.stackPos = String(depth);
+      card.setAttribute('aria-hidden', pos === 0 ? 'false' : 'true');
+      card.tabIndex = pos === 0 ? 0 : -1;
+    });
+    syncMeta();
+  };
+
+  const showNext = event => {
+    if (event) event.stopPropagation();
+    if (photos.length <= 1 || animating) return;
+    animating = true;
+
+    const leavingCard = cards[frontIdx];
+    leavingCard.classList.add('is-leaving');
+
+    window.setTimeout(() => {
+      frontIdx = (frontIdx + 1) % photos.length;
+      leavingCard.classList.remove('is-leaving');
+      applyPositions();
+      window.setTimeout(() => { animating = false; }, 260);
+    }, 220);
+  };
+
+  if (nextBtn) {
+    nextBtn.hidden = photos.length <= 1;
+    nextBtn.addEventListener('click', showNext);
+  }
+
+  stackEl.addEventListener('click', event => {
+    const card = event.target.closest('.sb-polaroid-card');
+    if (!card) return;
+    event.stopPropagation();
+    if (card.dataset.stackPos === '0') showNext(event);
+  });
+
+  stackEl.addEventListener('keydown', event => {
+    if (event.key === 'ArrowRight' || event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      event.stopPropagation();
+      showNext();
+    }
+  });
+
+  applyPositions();
+}
+
 function isolateWheelScroll(container) {
   if (!container) return;
   container.addEventListener('wheel', event => {
@@ -151,16 +323,16 @@ export function initPhoneShowcase() {
   const screen = document.querySelector('#phone-screen');
   const foldToggle = document.querySelector('#fold-toggle');
   const foldLabel = document.querySelector('#fold-toggle-label');
-  const rightPane = document.querySelector('#phone-right-pane');
-  const rightViewToggle = document.querySelector('#right-view-toggle');
   const coverSwitch = document.querySelector('#cover-view-switch');
   const roleList = document.querySelector('#phone-roles-list');
   const roleCount = document.querySelector('#phone-roles-count');
   const stackList = screen.querySelector('.ps-stack-list');
+  const scrapbookView = document.querySelector('#scrapbook-view');
   if (!foldable || !screen) return;
 
   renderRolesRecycler(roleList, roleCount);
   initEducationTabs(screen);
+  renderScrapbookProfile(scrapbookView);
 
   const slides = Array.from(screen.querySelectorAll('.phone-slide'));
   const dots = Array.from(screen.querySelectorAll('.phone-tab-dot'));
@@ -177,8 +349,7 @@ export function initPhoneShowcase() {
 
   let active = 0;
   let isFolded = true;
-  let rightMode = 'photo'; // 'photo' | 'about'
-  let coverMode = 'app'; // 'app' | 'photo' when folded
+  let coverMode = 'app'; // 'app' | 'about' when folded
 
   const updateClock = () => {
     const now = new Date();
@@ -248,21 +419,10 @@ export function initPhoneShowcase() {
     }
   };
 
-  const syncRightMode = () => {
-    if (!rightPane) return;
-    rightPane.dataset.rightMode = rightMode;
-    if (rightViewToggle) {
-      rightViewToggle.querySelectorAll('button').forEach(btn => {
-        const selected = btn.dataset.rightMode === rightMode;
-        btn.classList.toggle('is-active', selected);
-        btn.setAttribute('aria-pressed', String(selected));
-      });
-    }
-  };
-
   // Isolate mouse-wheel scrolling inside scrollable phone lists so page paging doesn't hijack it
   isolateWheelScroll(roleList);
   isolateWheelScroll(stackList);
+  isolateWheelScroll(scrapbookView);
 
   // Tapping the left Android screen advances through the 3 launcher screens
   screen.addEventListener('click', event => {
@@ -292,26 +452,6 @@ export function initPhoneShowcase() {
     }
   });
 
-  // Subtle focus pulse on right display tap (Photo <-> About quick flip)
-  if (rightPane) {
-    rightPane.addEventListener('click', event => {
-      if (event.target.closest('a, button, [data-phone-ignore-tap]')) return;
-      rightMode = rightMode === 'photo' ? 'about' : 'photo';
-      syncRightMode();
-      spawnFocusPulse(rightPane, event);
-    });
-  }
-
-  if (rightViewToggle) {
-    rightViewToggle.addEventListener('click', event => {
-      const btn = event.target.closest('button[data-right-mode]');
-      if (!btn) return;
-      event.stopPropagation();
-      rightMode = btn.dataset.rightMode;
-      syncRightMode();
-    });
-  }
-
   if (foldToggle) {
     foldToggle.addEventListener('click', () => {
       isFolded = !isFolded;
@@ -333,5 +473,4 @@ export function initPhoneShowcase() {
   window.setInterval(updateClock, 30000);
   setSlide(0);
   syncFoldState();
-  syncRightMode();
 }

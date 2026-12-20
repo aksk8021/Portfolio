@@ -12,6 +12,9 @@
 :root.theme-transitioning .ps-stack-card,
 :root.theme-transitioning .ps-widget-card,
 :root.theme-transitioning .ps-widget-sm,
+:root.theme-transitioning .right-snap-edu,
+:root.theme-transitioning .right-snap-tile,
+:root.theme-transitioning .about-accent-note,
 :root.theme-transitioning .bento-module,
 :root.theme-transitioning .stack-layer,
 :root.theme-transitioning .page-section,
@@ -201,7 +204,9 @@ textarea:focus-visible,
   .section-watermark,
   .portrait-sheen,
   .portrait-stage,
-  .arc-node-a {
+  .arc-node-a,
+  .about-arc-node,
+  .about-accent-rail i {
     transform: none !important;
   }
 }
