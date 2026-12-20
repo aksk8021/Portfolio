@@ -362,8 +362,12 @@
     display: inline-flex;
   }
 
-  /* Cover-view switch only applies when folded (shown by .foldable-device.is-folded + .fold-controls) */
-  .cover-view-switch {
+  /* Show the cover-view switch while folded and hide it only while unfolded */
+  .foldable-device.is-folded + .fold-controls .cover-view-switch {
+    display: inline-flex;
+  }
+
+  .foldable-device:not(.is-folded) + .fold-controls .cover-view-switch {
     display: none;
   }
 
