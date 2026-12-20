@@ -752,6 +752,163 @@
 }
 
 /* =========================================================
+   NIGHT / DARK THEME OVERRIDES FOR SCRAPBOOK ABOUT PANEL
+   Keeps the warm vintage journal feel while matching the night palette.
+   ========================================================= */
+:root[data-theme="dark"] {
+  --sb-desk: #111820;
+  --sb-desk-deep: #0b1016;
+  --sb-paper: #19222c;
+  --sb-paper-edge: #131b24;
+  --sb-ink: #efe7da;
+  --sb-brown: #d5b492;
+  --sb-taupe: #a79a8c;
+  --sb-beige: rgba(213, 180, 146, 0.28);
+  --sb-kraft: #6f5942;
+  --sb-kraft-dark: #584634;
+  --sb-newsprint: #262e36;
+  --sb-rule-blue: rgba(124, 168, 210, 0.2);
+  --sb-margin-pink: rgba(212, 124, 138, 0.36);
+}
+
+:root[data-theme="dark"] .fold-right-pane[data-right-mode="about"] .right-pane-topbar {
+  background: linear-gradient(to bottom, rgba(17, 24, 32, 0.96) 55%, rgba(17, 24, 32, 0));
+}
+
+:root[data-theme="dark"] .right-about-view.sb-desk {
+  background:
+    radial-gradient(circle at 18% 12%, rgba(245, 160, 68, 0.08), transparent 52%),
+    radial-gradient(circle at 86% 88%, rgba(56, 130, 184, 0.1), transparent 55%),
+    linear-gradient(160deg, var(--sb-desk) 0%, var(--sb-desk-deep) 100%);
+  scrollbar-color: rgba(213, 180, 146, 0.38) rgba(17, 24, 32, 0.45);
+}
+
+:root[data-theme="dark"] .right-about-view.sb-desk::-webkit-scrollbar-track {
+  background: rgba(17, 24, 32, 0.45);
+}
+
+:root[data-theme="dark"] .right-about-view.sb-desk::-webkit-scrollbar-thumb {
+  background: rgba(213, 180, 146, 0.38);
+}
+
+:root[data-theme="dark"] .sb-card {
+  background:
+    linear-gradient(175deg, rgba(255, 244, 224, 0.045), rgba(0, 0, 0, 0.14)),
+    var(--sb-paper);
+  border-color: rgba(213, 180, 146, 0.18);
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.45),
+    0 3px 8px rgba(0, 0, 0, 0.35),
+    inset 0 0 28px rgba(0, 0, 0, 0.24);
+}
+
+:root[data-theme="dark"] .sb-card::before {
+  background-image:
+    radial-gradient(rgba(239, 231, 218, 0.055) 0.7px, transparent 0.7px),
+    radial-gradient(rgba(0, 0, 0, 0.18) 0.6px, transparent 0.6px);
+}
+
+:root[data-theme="dark"] .sb-scrap-news-tl {
+  background:
+    repeating-linear-gradient(to bottom, rgba(239, 231, 218, 0.14) 0 1px, transparent 1px 5px),
+    linear-gradient(90deg, transparent 48%, rgba(239, 231, 218, 0.1) 48%, rgba(239, 231, 218, 0.1) 50%, transparent 50%),
+    var(--sb-newsprint);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.38);
+}
+
+:root[data-theme="dark"] .sb-scrap-news-bl {
+  background:
+    repeating-linear-gradient(to bottom, rgba(239, 231, 218, 0.14) 0 1px, transparent 1px 4.5px),
+    var(--sb-newsprint);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.38);
+}
+
+:root[data-theme="dark"] .sb-scrap-kraft-tl,
+:root[data-theme="dark"] .sb-scrap-kraft-br,
+:root[data-theme="dark"] .sb-photo-backing {
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.42);
+}
+
+:root[data-theme="dark"] .sb-photo-frame {
+  background: #252f3a;
+  border-color: rgba(213, 180, 146, 0.2);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+}
+
+:root[data-theme="dark"] .sb-photo-frame img {
+  filter: sepia(0.06) brightness(0.95) contrast(1.03);
+}
+
+:root[data-theme="dark"] .sb-sticker-flower {
+  filter: brightness(0.84) saturate(0.92) drop-shadow(0 3px 6px rgba(0, 0, 0, 0.45));
+}
+
+:root[data-theme="dark"] .sb-stats {
+  border-top-color: rgba(213, 180, 146, 0.24);
+}
+
+:root[data-theme="dark"] .right-about-view .sb-section h4,
+:root[data-theme="dark"] .sb-section h4 {
+  border-bottom-color: rgba(213, 180, 146, 0.22);
+}
+
+:root[data-theme="dark"] .sb-paperclip {
+  filter: brightness(0.86) drop-shadow(0 3px 5px rgba(0, 0, 0, 0.48));
+}
+
+:root[data-theme="dark"] .sb-quote-card {
+  background-color: #202a36;
+  border-color: rgba(213, 180, 146, 0.18);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.36);
+}
+
+:root[data-theme="dark"] .sb-extra-card {
+  border-color: rgba(213, 180, 146, 0.3);
+  background:
+    repeating-linear-gradient(-45deg, rgba(213, 180, 146, 0.05) 0 6px, transparent 6px 12px),
+    rgba(15, 21, 28, 0.55);
+}
+
+:root[data-theme="dark"] .sb-extra-badge {
+  border-color: rgba(213, 180, 146, 0.34);
+  background: rgba(111, 89, 66, 0.26);
+}
+
+:root[data-theme="dark"] .sb-pet-next-btn {
+  border-color: rgba(213, 180, 146, 0.34);
+  background: #232e3b;
+  color: var(--sb-ink);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+:root[data-theme="dark"] .sb-pet-next-btn:hover {
+  background: var(--sb-ink);
+  color: var(--sb-paper);
+}
+
+:root[data-theme="dark"] .sb-polaroid-card {
+  background: #252f3a;
+  border-color: rgba(213, 180, 146, 0.2);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.42);
+}
+
+:root[data-theme="dark"] .sb-polaroid-card[data-stack-pos="0"]:hover {
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5);
+}
+
+:root[data-theme="dark"] .sb-polaroid-media {
+  background:
+    radial-gradient(circle at 50% 45%, rgba(239, 231, 218, 0.06), transparent 72%),
+    var(--sb-paper-edge);
+}
+
+:root[data-theme="dark"] .sb-footer-link {
+  border-color: rgba(213, 180, 146, 0.28);
+  background: rgba(111, 89, 66, 0.24);
+  color: var(--sb-ink);
+}
+
+/* =========================================================
    WIDE CONTAINER (2-COLUMN POSTCARD / POSTER LAYOUT)
    Activates automatically if rendered in a wide pane >= 480px
    ========================================================= */
