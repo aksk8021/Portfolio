@@ -2,7 +2,10 @@ export function initScrollEngine({ onActiveSectionChange } = {}) {
   const root = document.documentElement;
   const body = document.body;
   const progressBar = document.querySelector('#top-progress-bar');
+  const ambientGrid = document.querySelector('.ambient-grid');
+  const ambientOrb3 = document.querySelector('.orb-3');
   const sections = Array.from(document.querySelectorAll('.page-section'));
+  const watermarks = sections.map(sec => sec.querySelector('.section-watermark'));
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const listeners = new Set();
 
@@ -160,37 +163,56 @@ export function initScrollEngine({ onActiveSectionChange } = {}) {
     scrollToIndex(idx, 620);
   };
 
-  // Continuous fluid visual loop (parallax, progress bar, staggered reveal state)
+  // Continuous compositor-only visual loop (zero :root style recalc, reads batched before writes)
   const updateVisuals = () => {
     rafVisual = 0;
+
+    // 1. Batch all DOM reads first
     const maxScroll = getMaxScroll();
     const scrollY = window.scrollY;
+    const vh = window.innerHeight;
     const targetRatio = maxScroll > 0 ? Math.max(0, Math.min(1, scrollY / maxScroll)) : 0;
+    const sectionMetrics = sections.map(sec => {
+      const rect = sec.getBoundingClientRect();
+      return {
+        top: rect.top,
+        bottom: rect.bottom,
+        height: rect.height
+      };
+    });
 
-    // Gentle lerp for ultra-smooth background motion
+    // Gentle lerp for silky background motion
     const delta = targetRatio - visualRatio;
-    visualRatio += Math.abs(delta) < 0.0005 ? delta : delta * 0.16;
+    visualRatio += Math.abs(delta) < 0.0008 ? delta : delta * 0.22;
 
-    root.style.setProperty('--scroll-progress', visualRatio.toFixed(5));
-    root.style.setProperty('--grid-y', `${(-visualRatio * 140).toFixed(2)}px`);
-    root.style.setProperty('--orb-y', `${(-visualRatio * 220).toFixed(2)}px`);
+    // 2. Batch all DOM writes second (compositor transforms directly on target nodes)
+    if (ambientGrid) {
+      ambientGrid.style.transform = `translate3d(0, ${(-visualRatio * 120).toFixed(1)}px, 0)`;
+    }
+    if (ambientOrb3) {
+      ambientOrb3.style.transform = `translate3d(0, ${(-visualRatio * 180).toFixed(1)}px, 0)`;
+    }
     if (progressBar) {
-      progressBar.style.transform = `scaleX(${visualRatio.toFixed(5)})`;
+      progressBar.style.transform = `scaleX(${visualRatio.toFixed(4)})`;
     }
 
-    const vh = window.innerHeight;
-    sections.forEach(sec => {
-      const rect = sec.getBoundingClientRect();
-      // Normalized -1 (below) to 0 (centered) to +1 (above)
-      const norm = Math.max(-1.25, Math.min(1.25, -rect.top / Math.max(1, vh)));
-      sec.style.setProperty('--section-p', norm.toFixed(4));
+    sections.forEach((sec, idx) => {
+      const m = sectionMetrics[idx];
+      const norm = Math.max(-1.25, Math.min(1.25, -m.top / Math.max(1, vh)));
+      const wm = watermarks[idx];
+      if (wm) {
+        wm.style.transform = `translate3d(0, ${(norm * -44).toFixed(1)}px, 0)`;
+      }
 
-      const visibleHeight = Math.min(rect.bottom, vh) - Math.max(rect.top, 0);
-      const ratioVisible = visibleHeight / Math.max(1, Math.min(rect.height, vh));
-      if (ratioVisible > 0.28 || sec.classList.contains('is-entered')) {
+      const visibleHeight = Math.min(m.bottom, vh) - Math.max(m.top, 0);
+      const ratioVisible = visibleHeight / Math.max(1, Math.min(m.height, vh));
+      if (ratioVisible > 0.28 && !sec.classList.contains('is-entered')) {
         sec.classList.add('is-entered');
       }
-      sec.classList.toggle('is-current', ratioVisible > 0.45);
+      const shouldBeCurrent = ratioVisible > 0.45;
+      if (sec.classList.contains('is-current') !== shouldBeCurrent) {
+        sec.classList.toggle('is-current', shouldBeCurrent);
+      }
     });
 
     const closest = getClosestSectionIndex(scrollY);
@@ -198,7 +220,7 @@ export function initScrollEngine({ onActiveSectionChange } = {}) {
 
     listeners.forEach(fn => fn({ scrollY, maxScroll, ratio: targetRatio, visualRatio, activeIndex, activeId }));
 
-    if (Math.abs(targetRatio - visualRatio) > 0.0005) {
+    if (Math.abs(targetRatio - visualRatio) > 0.0008) {
       rafVisual = requestAnimationFrame(updateVisuals);
     }
   };
@@ -270,16 +292,19 @@ export function initScrollEngine({ onActiveSectionChange } = {}) {
   });
 
   window.addEventListener('scroll', scheduleVisuals, { passive: true });
-  window.addEventListener('resize', () => {
-    evaluatePagedMode();
-    scheduleVisuals();
-  }, { passive: true });
-
-  if ('ResizeObserver' in window) {
-    new ResizeObserver(() => {
+  let resizeTimer = 0;
+  const scheduleResizeCheck = () => {
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(() => {
+      if (animating) return;
       evaluatePagedMode();
       scheduleVisuals();
-    }).observe(body);
+    }, 180);
+  };
+  window.addEventListener('resize', scheduleResizeCheck, { passive: true });
+
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(scheduleResizeCheck).observe(body);
   }
 
   reducedMotion.addEventListener?.('change', () => {

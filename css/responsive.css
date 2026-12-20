@@ -258,6 +258,12 @@
     border-radius: 20px;
   }
 
+  .fold-left-pane > .phone-screen,
+  .fold-right-pane > .right-about-view.sb-desk {
+    width: min(84vw, 310px);
+    min-width: min(84vw, 310px);
+  }
+
   .foldable-device[data-cover-view="app"] .fold-right-pane,
   .foldable-device[data-cover-view="about"] .fold-left-pane {
     width: 0;
