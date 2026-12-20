@@ -3,6 +3,7 @@ export function initRunwayScroll(scrollEngine) {
   const track = document.querySelector('#runway-track');
   const progress = document.querySelector('#runway-progress');
   const thumb = document.querySelector('#plane-scroll-thumb');
+  const planeImg = thumb?.querySelector('img');
   if (!runway || !track || !progress || !thumb) return;
 
   let dragging = false;
@@ -30,12 +31,13 @@ export function initRunwayScroll(scrollEngine) {
     bankAngle += (desiredBank - bankAngle) * 0.25;
 
     thumb.style.transform = `translate3d(-50%, ${y.toFixed(2)}px, 0)`;
-    thumb.style.setProperty('--plane-tilt', `${bankAngle.toFixed(2)}deg`);
-    thumb.classList.toggle('is-moving-up', scrollDirection === 'up');
-    thumb.classList.toggle('is-moving-down', scrollDirection === 'down');
+    if (planeImg) {
+      const baseAngle = scrollDirection === 'up' ? 0 : 180;
+      planeImg.style.transform = `rotate(${(baseAngle + bankAngle).toFixed(1)}deg)`;
+    }
     thumb.classList.toggle('is-active-glide', Math.abs(diff) > 0.003 || dragging);
 
-    progress.style.height = `${(currentRatio * 100).toFixed(2)}%`;
+    progress.style.transform = `translateX(-50%) scaleY(${currentRatio.toFixed(4)})`;
     runway.setAttribute('aria-valuenow', String(Math.round(targetRatio * 100)));
 
     if (Math.abs(diff) > 0.0004 || Math.abs(bankAngle) > 0.15) {

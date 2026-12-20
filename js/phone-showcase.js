@@ -301,11 +301,8 @@ function isolateWheelScroll(container) {
   container.addEventListener('wheel', event => {
     const hasOverflow = container.scrollHeight > container.clientHeight + 1;
     if (!hasOverflow) return;
-    const canScrollDown = container.scrollTop + container.clientHeight < container.scrollHeight - 1;
-    const canScrollUp = container.scrollTop > 1;
-    if ((event.deltaY > 0 && canScrollDown) || (event.deltaY < 0 && canScrollUp)) {
-      event.stopPropagation();
-    }
+    // Keep wheel gestures inside the phone pane so reaching top/bottom never flings the outer page away
+    event.stopPropagation();
   }, { passive: true });
 }
 
