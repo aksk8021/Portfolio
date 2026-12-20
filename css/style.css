@@ -3645,3 +3645,24 @@ h1 {
   pointer-events: none;
   opacity: 0.55;
 }
+
+
+/* Zoom-safe skills layout and contact topic panel. */
+.expertise-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:stretch}
+.expertise-card{min-width:0;overflow-wrap:anywhere}
+.expertise-card .tag-list span,.expertise-card h3,.expertise-card>p{max-width:100%;min-width:0;overflow-wrap:anywhere}
+.contact-topics-panel{display:grid;gap:12px;padding:15px 16px;border:1px solid var(--border);border-radius:13px;background:color-mix(in srgb,var(--bg) 78%,transparent)}
+.contact-topics-head{display:flex;align-items:center;gap:10px}
+.contact-topics-index{display:inline-grid;width:23px;height:23px;place-items:center;border:1px solid var(--border-strong);border-radius:7px;color:var(--accent);font:600 10px/1 'JetBrains Mono',monospace}
+.contact-topics-label{margin:0;color:var(--text);font-size:10px;font-weight:700;letter-spacing:.13em}
+.contact-topics-rule{height:1px;flex:1;background:var(--border)}
+.contact-topics{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.contact-topic-chip{min-height:32px;padding:7px 12px;font-size:12px}
+.contact-topic-chip:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:520px){.contact-topics-panel{padding:12px}.contact-topics-head{gap:8px}.contact-topics-label{font-size:9px}}
+
+/* Project cards follow a vertical timeline and scroll independently when the list grows. */
+.work-list{position:relative;max-height:min(62vh,620px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scroll-snap-type:y proximity;padding:2px 8px 8px 2px;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--accent) 58%,transparent) transparent}
+.work-item{scroll-snap-align:start;min-width:0}
+.work-list::-webkit-scrollbar{width:4px}
+.work-list::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--accent) 58%,transparent);border-radius:99px}

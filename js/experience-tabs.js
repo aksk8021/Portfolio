@@ -1,4 +1,4 @@
-import { PHONE_ROLES } from './config.js';
+import { PHONE_ROLES } from './config/experience.js';
 
 function escapeHtml(value) {
   return String(value ?? '')
