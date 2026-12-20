@@ -88,8 +88,11 @@ export function initExperienceTabs() {
   const roles = Array.isArray(PHONE_ROLES) ? PHONE_ROLES.filter(Boolean) : [];
   if (!roles.length) return;
 
-  tablist.style.setProperty('--exp-count', String(roles.length));
+  // Keep one or two role tiles in the visible row. Additional roles extend
+  // the same row horizontally instead of creating a second line.
+  tablist.style.setProperty('--exp-visible-count', String(Math.min(roles.length, 2)));
   tablist.dataset.count = String(roles.length);
+  tablist.classList.toggle('is-scrollable', roles.length > 2);
   if (metaEl) {
     metaEl.textContent = `${roles.length} ${roles.length === 1 ? 'ROLE' : 'ROLES'}`;
   }
